@@ -1,0 +1,8 @@
+[Adblock]
+! Title: titer: German sites (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||german-requests.example^
+||german-tracker.example^$third-party
+##.german-box
+shop.example##.german-banner

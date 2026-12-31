@@ -1,0 +1,114 @@
+[
+ {
+  "id": "ads",
+  "title": "Ads",
+  "date": "2026-12-30"
+ },
+ {
+  "id": "privacy",
+  "title": "Trackers",
+  "date": "2026-12-30"
+ },
+ {
+  "id": "regional",
+  "title": "Ads on Russian and Ukrainian sites",
+  "date": "2026-12-30"
+ },
+ {
+  "id": "detection",
+  "title": "Tests for ad blockers",
+  "date": "2026-12-30"
+ },
+ {
+  "id": "cookies",
+  "title": "Cookie notices",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "ai",
+  "title": "AI summaries",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "newsletters",
+  "title": "Newsletter boxes",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "chats",
+  "title": "Support chats",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "social",
+  "title": "Social buttons",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "notices",
+  "title": "App and notification prompts",
+  "date": "2026-12-30",
+  "off": true
+ },
+ {
+  "id": "german",
+  "title": "German sites",
+  "date": "2026-12-29",
+  "off": true
+ },
+ {
+  "id": "french",
+  "title": "French sites",
+  "date": "2026-12-22",
+  "off": true
+ },
+ {
+  "id": "spanish",
+  "title": "Spanish sites",
+  "date": "2026-12-28",
+  "off": true
+ },
+ {
+  "id": "italian",
+  "title": "Italian sites",
+  "date": "2026-12-19",
+  "off": true
+ },
+ {
+  "id": "portuguese",
+  "title": "Portuguese sites",
+  "date": "2026-11-09",
+  "off": true
+ },
+ {
+  "id": "dutch",
+  "title": "Dutch sites",
+  "date": "2026-12-28",
+  "off": true
+ },
+ {
+  "id": "malware",
+  "title": "Dangerous sites",
+  "date": "2026-12-30",
+  "names": true
+ },
+ {
+  "id": "adult",
+  "title": "Pornography",
+  "date": "2026-12-30",
+  "names": true,
+  "off": true
+ },
+ {
+  "id": "gambling",
+  "title": "Gambling",
+  "date": "2026-12-30",
+  "names": true,
+  "off": true
+ }
+]

@@ -1,0 +1,61 @@
+TiterNoAds - third-party notices
+
+The plugin's code is licensed under the GNU Affero General Public License, version 3 only (the
+file LICENSE). It contains no code of other projects. The files made from filter lists (rules/,
+counters.js, data/cosmetic*.json, data/popups.json and the host lists for titer) are adapted from the
+lists below: comments and filters that browsers have no counterpart for are left out, the others are
+rewritten as rules and tables and joined. They stay under the licence of their list.
+The source also holds the filters themselves (lists/) and expressions taken from them (tools/too-large.json),
+under the same licences.
+
+Public Suffix List
+  lib/suffixes.js, a Bloom filter of its entries
+  Copyright The Public Suffix List contributors, https://publicsuffix.org/list/
+  Used under the Mozilla Public License, version 2.0, https://mozilla.org/MPL/2.0/
+
+EasyList and EasyPrivacy
+  rules/ads.json, rules/privacy.json; part of data/cosmetic.json and data/popups.json
+  Copyright The EasyList authors, https://easylist.to/
+  Used under the Creative Commons Attribution-ShareAlike 3.0 Unported licence or any later
+  version, https://creativecommons.org/licenses/by-sa/3.0/ (the authors offer the GNU General
+  Public License, version 3 or later, as the other choice)
+
+EasyList Cookie List, Newsletters, Chat Boxes, Social and Annoyances, Fanboy's Anti-AI Suggestion List,
+EasyList Germany, Italy, Dutch, Portuguese and Spanish
+  rules/ and data/cosmetic-*.json of cookies, newsletters, chats, social, notices, ai, german, italian,
+  dutch, portuguese and spanish
+  Copyright The EasyList authors and the authors of these lists, https://easylist.to/
+  Used under the Creative Commons Attribution-ShareAlike 3.0 Unported licence or any later
+  version, as EasyList (https://easylist.to/pages/licence.html)
+
+Liste FR
+  rules/french.json, data/cosmetic-french.json
+  Copyright The Liste FR authors, https://github.com/easylist/listefr
+  Used under the Creative Commons Attribution-ShareAlike 3.0 licence,
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+RU AdList
+  rules/regional.json; part of data/cosmetic.json and data/popups.json
+  Copyright Akuma (DemonSat) and contributors, https://forums.lanik.us/viewforum.php?f=102
+  Used under the Creative Commons Attribution 3.0 licence, https://creativecommons.org/licenses/by/3.0/
+
+uBlock filters (uAssets) and ABP anti-circumvention filters
+  rules/detection.json, counters.js; part of data/cosmetic.json and data/popups.json
+  Copyright The uBlock Origin filter list authors, https://github.com/uBlockOrigin/uAssets
+  Copyright eyeo GmbH and contributors, https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv
+  Used under the GNU General Public License, version 3, https://www.gnu.org/licenses/gpl-3.0.html
+
+HaGeZi Threat Intelligence Feeds, Fake, NSFW and Gambling
+  part of rules/malware-1.json and rules/malware-2.json; rules/adult-*.json and rules/gambling-*.json
+  Copyright HaGeZi, https://github.com/hagezi/dns-blocklists
+  Used under the GNU General Public License, version 3, https://www.gnu.org/licenses/gpl-3.0.html
+
+URLhaus filter
+  part of rules/malware-1.json and rules/malware-2.json
+  From abuse.ch's URLhaus, made by malware-filter, https://gitlab.com/malware-filter/urlhaus-filter
+  Dedicated to the public domain, https://creativecommons.org/publicdomain/zero/1.0/
+
+Phishing filter
+  part of rules/malware-1.json and rules/malware-2.json
+  Made by malware-filter from OpenPhish, PhishTank and IPThreat, https://gitlab.com/malware-filter/phishing-filter
+  Used under the Creative Commons Attribution-ShareAlike 4.0 licence, https://creativecommons.org/licenses/by-sa/4.0/

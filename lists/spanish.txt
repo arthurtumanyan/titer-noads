@@ -1,0 +1,8 @@
+[Adblock]
+! Title: titer: Spanish sites (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||spanish-requests.example^
+||spanish-tracker.example^$third-party
+##.spanish-box
+shop.example##.spanish-banner

@@ -1,0 +1,9 @@
+# The actions of the workflows are pinned by commit; a newer release of one is proposed as a pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "Actions:"

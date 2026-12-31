@@ -1,0 +1,8 @@
+[Adblock]
+! Title: titer: Support chats (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||chats-requests.example^
+||chats-tracker.example^$third-party
+##.chats-box
+shop.example##.chats-banner

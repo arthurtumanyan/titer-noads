@@ -1,0 +1,15 @@
+{
+  "name": "titer-browser-plugin",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "jsdom": "^31.0.0"
+  }
+}

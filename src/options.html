@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>TiterNoAds: settings</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="ui.css">
+<script type="module" src="options.js"></script>
+</head>
+<body class="settings">
+<aside class="wing"><div>
+<a class="home" href="https://titer.network/" title="titer.network" aria-label="titer.network"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g><path class="upper" d="M15 15C11 6 6 3 3.5 4.5 1.5 6 2.5 12 6 14.5c2.6 1.8 6 1.4 9 .5Z"/><path class="upper" d="M17 15c4-9 9-12 11.5-10.5 2 1.5 1 7.5-2.5 10-2.6 1.8-6 1.4-9 .5Z"/><path class="lower" d="M15 17.5c-3.5.2-7 1.3-8.3 4-1.2 2.6.6 5.4 3 5 2.6-.4 4.4-4.6 5.3-9Z"/><path class="lower" d="M17 17.5c3.5.2 7 1.3 8.3 4 1.2 2.6-.6 5.4-3 5-2.6-.4-4.4-4.6-5.3-9Z"/></g></svg></a>
+<h1>TiterNoAds</h1>
+<p id="version"></p>
+<p id="state" class="state"></p>
+<button id="resume" type="button" hidden>Go on blocking</button>
+<dl class="counts">
+<div><dt>Blocked today</dt><dd id="today"></dd></div>
+<div><dt>Blocked in all</dt><dd id="total"></dd><dd id="since"></dd></div>
+</dl>
+<button id="update" type="button">Update the lists</button>
+<p id="update-state" class="answer" role="status"></p>
+<ul>
+<li><a href="https://adblock.titer.network/privacy" title="Privacy policy" aria-label="Privacy policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 8 7 9.8 4.1-1.8 7-5.4 7-9.8V5.8Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg></a></li>
+<li><a href="mailto:support@titer.network?subject=TiterNoAds" title="Report a missed ad or a broken page" aria-label="Report a missed ad or a broken page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V4"/><path d="M5.5 4.5c4-2 7 2 13 0v9c-6 2-9-2-13 0"/></svg></a></li>
+<li id="rate" hidden><a title="Rate TiterNoAds" aria-label="Rate TiterNoAds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z"/></svg></a></li>
+</ul>
+</div></aside>
+<main>
+<section id="problem" role="alert" hidden><p id="trouble" class="trouble"></p><button id="repair" type="button">Try again</button></section>
+<section>
+<h2>What is blocked</h2>
+<h3>Ads and trackers</h3>
+<label class="row"><span><b>Ads</b><small>Requests to ad servers known worldwide, those of adult sites included.</small></span><input type="checkbox" data-list="ads"></label>
+<label class="row"><span><b>Ads on Russian and Ukrainian sites</b><small>Ad servers and ad addresses that the list above does not know.</small></span><input type="checkbox" data-list="regional"></label>
+<label class="row"><span><b>Trackers</b><small>Requests that only count visitors or follow them from site to site.</small></span><input type="checkbox" data-list="privacy"></label>
+<label class="row"><span><b>Tests for ad blockers</b><small>Keeps sites from noticing the ad blocker. Without it some lock their pages, and some ads and pop-ups come back.</small></span><input type="checkbox" data-list="detection"></label>
+<label class="row"><span><b>YouTube's ads</b><small>Takes ads out of videos, the home page, search and Shorts.</small></span><input type="checkbox" id="youtube"></label>
+<h3>What stands in the way</h3>
+<label class="row"><span><b>Hide cookie notices</b><small>Hides the notice and agrees to nothing. Some stay, such as those of large newspapers that ask for a consent or a subscription first. A few sites cannot be scrolled or used until their notice is answered; switch blocking off there.</small></span><input type="checkbox" data-list="cookies"></label>
+<label class="row"><span><b>Hide AI summaries</b><small>Summaries, chat buttons and assistants that search engines, shops and news sites put between you and the page.</small></span><input type="checkbox" data-list="ai"></label>
+<label class="row"><span><b>Hide newsletter boxes</b><small>Requests for your e-mail address that cover a page or interrupt a text.</small></span><input type="checkbox" data-list="newsletters"></label>
+<label class="row"><span><b>Hide app and notification prompts</b><small>“Open in the app”, “Allow notifications”, surveys and other boxes that float over a page.</small></span><input type="checkbox" data-list="notices"></label>
+<label class="row"><span><b>Hide social buttons</b><small>Share and follow buttons. Many of them tell their network which pages you open.</small></span><input type="checkbox" data-list="social"></label>
+<label class="row"><span><b>Block support chats</b><small>Chat windows in the corner of a page. Leave this off if you write to shops that way.</small></span><input type="checkbox" data-list="chats"></label>
+<h3>What sites learn about you</h3>
+<label class="row"><span><b>Tell sites not to sell or share your data</b><small>Sends the signal “Global Privacy Control” with requests and shows it to scripts. Sites where blocking is off do not get it, but what other sites show in frames there may still see it. In California and some other places sites have to respect it; elsewhere they may ignore it.</small></span><input type="checkbox" id="signal"></label>
+<label class="row"><span><b>Blur your computer's fingerprint</b><small>Sites recognise a computer by how it draws and sounds, without any cookie. This changes tiny details of that on every page load and hides the name of the graphics card. It makes recognition harder, not impossible. A few sites may ask you to sign in or to prove that you are a person more often, and maps with relief and drawing tools can be slightly off; switch blocking off there.</small></span><input type="checkbox" id="noise"></label>
+<label class="row"><span><b>WebRTC IP leak protection</b><small>Helps prevent websites from discovering local network addresses through WebRTC. The browser asks for one more permission. A few video calls may connect more slowly.</small></span><input type="checkbox" id="webrtc"></label>
+<h3>Ads on sites in other languages</h3>
+<p class="note">English is part of the first list. The languages your browser asks for start switched on.</p>
+<label class="row"><span><b>Dutch</b></span><input type="checkbox" data-list="dutch"></label>
+<label class="row"><span><b>French</b></span><input type="checkbox" data-list="french"></label>
+<label class="row"><span><b>German</b></span><input type="checkbox" data-list="german"></label>
+<label class="row"><span><b>Italian</b></span><input type="checkbox" data-list="italian"></label>
+<label class="row"><span><b>Portuguese</b></span><input type="checkbox" data-list="portuguese"></label>
+<label class="row"><span><b>Spanish</b></span><input type="checkbox" data-list="spanish"></label>
+<h3>Dangerous sites</h3>
+<label class="row"><span><b>Malware, phishing and fake shops</b><small>Sites reported for spreading malware, stealing passwords or selling nothing. New ones appear every hour, so this does not replace care or an antivirus.</small></span><input type="checkbox" data-list="malware"></label>
+<h3>Sites for adults only</h3>
+<label class="row"><span><b>Pornography</b><small>Closes sites with adult content. Not a lock for children: anyone who opens this page can switch it off.</small></span><input type="checkbox" data-list="adult"></label>
+<label class="row"><span><b>Gambling</b><small>Closes casinos, betting and lotteries.</small></span><input type="checkbox" data-list="gambling"></label>
+<p class="note">A switch stops the blocking of requests by that list. The switches under “What stands in the way” and for languages also stop what the list hides; the other ad boxes in pages are hidden, and tabs opened by ads are closed, whatever the switches say. To stop everything on a site, name it below.</p>
+</section>
+
+<section>
+<h2>Sites where nothing is blocked</h2>
+<p class="note">One site per line, for example example.com. Its subdomains are included. The switch in the plugin's menu does the same for the open site.</p>
+<textarea id="off" rows="4" spellcheck="false" aria-label="Sites where nothing is blocked, one per line"></textarea>
+</section>
+
+<section>
+<h2>What you hid yourself</h2>
+<p class="note">“Hide something on this page” in the plugin's menu adds a line here. One line per thing: the site, ## and a CSS selector, for example example.com##.newsletter. A line that is taken out shows the thing again.</p>
+<textarea id="hidden" rows="4" spellcheck="false" aria-label="What you hid yourself, one per line"></textarea>
+</section>
+
+<section>
+<h2>Your own filters</h2>
+<p class="note">For those who know the filter language of ad blockers. One filter per line: ||ads.example.com^ blocks a server, @@||example.com/player.js^ allows an address, example.com##.banner hides something, ||fonts.example^$font,domain=example.com blocks fonts on one site. Up to 500 rules.</p>
+<textarea id="own" rows="5" spellcheck="false" aria-label="Your own filters, one per line"></textarea>
+<p id="own-state" role="status"></p>
+<ul id="own-refused"></ul>
+</section>
+
+<section>
+<h2>Take your settings with you</h2>
+<p class="note">A file with your switches, sites and filters, for another browser or for later. It holds the sites you named here, so keep it to yourself. Loading a file replaces the settings.</p>
+<button id="save-file" type="button">Save to a file</button>
+<button id="load-file" type="button">Load from a file</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</section>
+
+<section>
+<h2>The lists</h2>
+<p class="note">titer has its own lists. The plugin looks for newer ones a minute after the browser starts and twice a day.</p>
+<table>
+<thead><tr><th>List</th><th>Filters</th><th>State of</th></tr></thead>
+<tbody id="sources"></tbody>
+</table>
+<p id="left-out" class="note"></p>
+</section>
+
+<section>
+<h2>Your titer router</h2>
+<p class="note">titer is a separate program that filters a whole network. If you run it, enter the address of the line <code>admin</code> in titer.conf, for example http://192.168.1.1:9100. This page then shows what the router refused, and the plugin's menu says whether it refused the open site. So you see which of the two stops a page. Nothing is sent to it but the question.</p>
+<input id="titer" type="url" placeholder="http://192.168.1.1:9100" aria-label="Address of titer's status page">
+<p id="titer-state" role="status"></p>
+<table id="refused" hidden>
+<thead><tr><th>Refused by the router</th><th class="number">Connections</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+
+<section>
+<h2>Privacy</h2>
+<p class="note">Filtering takes place in your browser. TiterNoAds does not send your browsing history or the content of pages to Titer servers. The numbers of blocked requests are counted on this device. An ad that is built into a page, and those of YouTube's videos, are removed without a request, so they are not in the numbers. <span id="asks" hidden>A minute after the browser starts and twice a day the plugin asks adblock.titer.network for newer lists; the question holds nothing but the name of the lists it has. This keeps the filters working and is no statistics.</span></p>
+<label class="row"><span><b>Send usage statistics to titer</b><small>Optional, and off unless you switch it on. Once a day: the version of the plugin and how many requests it blocked, added to sums by country, browser and system, without your address. After a removal a page asks for the reasons. Never a site, a search or a name. Blocking works the same without it.</small></span><input type="checkbox" id="share"></label>
+</section>
+</main>
+<p id="saved" role="status"></p>
+</body>
+</html>

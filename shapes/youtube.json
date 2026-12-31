@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "youtube-ads",
+ "version": "20261227",
+ "note": "Where ads stand in YouTube's answers.",
+ "members": [
+  "adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams",
+  "adSlotRenderer", "adPlacementRenderer", "displayAdRenderer", "inFeedAdLayoutRenderer",
+  "promotedSparklesWebRenderer", "promotedSparklesTextSearchRenderer", "promotedVideoRenderer",
+  "videoMastheadAdV3Renderer", "mastheadAdRenderer", "searchPyvRenderer",
+  "playerLegacyDesktopWatchAdsRenderer", "companionAdRenderer", "actionCompanionAdRenderer",
+  "reelPlayerAdRenderer", "instreamVideoAdRenderer"
+ ],
+ "announcements": ["adPlacements", "playerAds", "adSlots"],
+ "holders": ["content", "contents", "renderer"],
+ "flags": [["command", "reelWatchEndpoint", "adClientParams", "isAd"]],
+ "answers": "/youtubei/v1/(?:player|get_watch|next|browse|search|guide|reel/reel_item_watch|reel/reel_watch_sequence|navigation/resolve_url)(?:[/?]|$)|/(?:watch|playlist)\\?",
+ "player_requests": "/youtubei/v1/(?:player|get_watch)(?:\\?|$)",
+ "clients": ["WEB"],
+ "requires": ["playbackContext"],
+ "variants": [
+  [["params", "eAFgAQ"]],
+  [["playbackContext", "contentPlaybackContext", "isInlinePlaybackNoAd", true]]
+ ],
+ "silent": ["playerConfig", "audioConfig", "muteOnStart"],
+ "player": "#movie_player",
+ "ad_classes": ["ad-showing", "ad-interrupting"],
+ "skip_buttons": ".ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button",
+ "warnings": "ytd-enforcement-message-view-model",
+ "warning_holders": "tp-yt-paper-dialog,ytd-popup-container > *"
+}

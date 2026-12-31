@@ -1,0 +1,8 @@
+[Adblock]
+! Title: titer: French sites (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||french-requests.example^
+||french-tracker.example^$third-party
+##.french-box
+shop.example##.french-banner
