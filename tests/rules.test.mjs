@@ -26,7 +26,6 @@ const lists = read("chrome/manifest.json").declarative_net_request.rule_resource
 const rulesets = Object.fromEntries(lists.map(id => [id, read(`chrome/rules/${id}.json`)]));
 const forFirefox = Object.fromEntries(lists.map(id => [id, read(`firefox/rules/${id}.json`)]));
 
-const EXTRAS = ["ai", "newsletters", "chats", "social", "notices"];
 const LANGUAGES = ["german", "french", "spanish", "italian", "portuguese", "dutch"];
 
 test("every list there is fits in what a browser guarantees, those for languages one at a time", () => {
@@ -193,7 +192,10 @@ test("the settings page has a row for every ruleset, and the build says which li
 
 test("the lists of names start as lists.json says, and block a page as a whole", wholeLists, () => {
   const enabled = read("chrome/manifest.json").declarative_net_request.rule_resources.filter(entry => entry.enabled).map(({id}) => id);
-  assert.deepEqual(lists.filter(id => !enabled.includes(id)), ["cookies", ...EXTRAS, ...LANGUAGES, "adult-1", "adult-2", "gambling-1", "gambling-2"]);
+  const off = JSON.parse(readFileSync("lists/lists.json", "utf8")).filter(list => list.off).map(({id}) => id);
+  assert.ok(["cookies", ...LANGUAGES, "adult", "gambling"].every(id => off.includes(id)) && ["ads", "privacy", "regional", "detection", "malware"].every(id => !off.includes(id)));
+  assert.deepEqual(lists.filter(id => !enabled.includes(id)), lists.filter(id => off.includes(id.replace(/-\d$/, ""))));
+  assert.deepEqual(enabled.filter(id => id.startsWith("ai")), [], "the extra protection is a person's own choice");
   for (const [rule] of lists.filter(id => /-\d$/.test(id)).map(id => rulesets[id])) {
     assert.deepEqual(rule.condition.excludedResourceTypes, ["csp_report"]);
     assert.ok(rule.condition.requestDomains.length > 50000);

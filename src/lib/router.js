@@ -27,12 +27,12 @@ export async function routerStatus(address) {
     /* No redirect: only the address that a person entered is asked. */
     const answer = await fetch(`${address}/stats?top=${ROWS}`, {credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS)});
     if (answer.status === 401)
-      return {error: "it asks for a login, which the plugin does not keep"};
+      return {error: "it asks for a login, which the plugin does not keep", told: [["router_login"]]};
     if (!answer.ok)
-      return {error: `it answers with status ${answer.status}`};
+      return {error: `it answers with status ${answer.status}`, told: [["router_status", answer.status]]};
     const {version, connections, hosts} = await readJson(answer);
     if (typeof version !== "string" || version.length > 100 || !Number.isFinite(connections?.accepted) || !Number.isFinite(connections.denied) || !Array.isArray(hosts))
-      return {error: "its answer is not one of titer"};
+      return {error: "its answer is not one of titer", told: [["router_other"]]};
     return {
       version, accepted: connections.accepted, denied: connections.denied,
       refused: hosts.slice(0, ROWS).filter(row => typeof row?.host === "string" && Number.isFinite(row.denied) && row.denied > 0).sort((one, other) => other.denied - one.denied)

@@ -15,6 +15,9 @@
   }
 }
 * { box-sizing: border-box; }
+/* Until the texts are in the right language; a page whose script does not run shows itself all the same. */
+.wait body { visibility: hidden; animation: shown 0s 1s forwards; }
+@keyframes shown { to { visibility: visible; } }
 body { margin: 0; font: 15px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); }
 h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
@@ -75,7 +78,9 @@ input[type="url"], textarea {
 .wing #resume { margin-bottom: 1.5rem; }
 .wing :focus-visible { outline-color: #5eead4; }
 .wing .answer { min-height: 3em; margin-top: .6rem; font-size: .87rem; }
-.counts { display: flex; gap: 1.75rem; margin: 0 0 1.5rem; }
+.language { display: block; margin-top: 1.5rem; font-size: .87rem; color: var(--wing-soft); }
+.language select { display: block; width: 100%; margin-top: .3rem; padding: .5rem .6rem; font: inherit; font-size: .95rem; color: var(--wing-text); background: var(--wing); border: 1px solid var(--wing-line); border-radius: 8px; }
+.counts { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin: 0 0 1.5rem; }
 .counts dt, .counts dd { white-space: nowrap; }
 .counts dt { font-size: .87rem; color: var(--wing-soft); }
 .counts dd { margin: 0; font-size: 1.4rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
@@ -93,6 +98,7 @@ section + section { margin-top: 2.75rem; }
 table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-size: .9rem; }
 th, td { padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 th { font-weight: 600; color: var(--soft); }
+td:first-child { overflow-wrap: anywhere; }
 .number { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 52rem) {
   .settings { display: block; }

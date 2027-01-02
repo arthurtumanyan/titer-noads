@@ -1,0 +1,6 @@
+[Adblock]
+! Title: titer: Chats, feature tests and consent tools (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||ai-widgets-requests.example^
+||ai-widgets-tracker.example^$third-party

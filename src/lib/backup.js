@@ -2,9 +2,10 @@
  * Copyright (c) 2026 Arthur Tumanyan
  * The settings as a file, to keep or to take to another browser. What a file holds is not trusted: only
  * known settings of the right kind are read from it. The answer about sharing numbers
- * is not part of it, nor is the address of a router: the settings page asks that address by itself.
+ * is not part of it, nor is the language, nor the address of a router: the settings page asks that address by itself.
  */
 import {isSelector} from "./css.js";
+import {told} from "./language.js";
 import {namesIn} from "./names.js";
 import {MAX_HIDDEN, MAX_OFF, MAX_SELECTOR, MAX_SITES} from "./settings.js";
 
@@ -19,7 +20,7 @@ export function toFile({settings, own}) {
   const {lists, youtube, signal, noise, off, hidden} = settings;
   const text = `${JSON.stringify({plugin: "TiterNoAds", format: FORMAT, lists, youtube, signal, noise, off, hidden, own}, null, 1)}\n`;
   if (new TextEncoder().encode(text).length > MAX_SIZE)
-    throw new Error("Your settings are too large for a settings file. Remove some hidden items or filters.");
+    throw told("Your settings are too large for a settings file. Remove some hidden items or filters.", ["settings_too_large"]);
   return text;
 }
 
@@ -35,7 +36,7 @@ export function fromFile(text, lists) {
     /* Told below, as for any other file. */
   }
   if (!isObject(file) || file.plugin !== "TiterNoAds" || file.format !== FORMAT)
-    throw new Error("This is not a settings file of TiterNoAds.");
+    throw told("This is not a settings file of TiterNoAds.", ["not_a_file"]);
   const settings = {
     lists: Object.fromEntries(Object.entries(lists).map(([id, on]) => [id, typeof file.lists?.[id] === "boolean" ? file.lists[id] : on])),
     off: namesIn(texts(file.off).join(" ")).slice(0, MAX_OFF),

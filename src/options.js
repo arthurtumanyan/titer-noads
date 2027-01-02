@@ -2,15 +2,18 @@
  * Copyright (c) 2026 Arthur Tumanyan
  */
 import {isSelector} from "./lib/css.js";
+import {LANGUAGES, told, translate} from "./lib/language.js";
 import {endingsIn, namesIn} from "./lib/names.js";
 import {routerStatus} from "./lib/router.js";
 
 const REFUSED_SHOWN = 10, NOTICE_MS = 4000;
 const at = id => document.getElementById(id);
-const number = value => value.toLocaleString("en");
+const {t, say, number, date: day, moment} = await translate();
 
 const {version} = chrome.runtime.getManifest();
 const ask = message => chrome.runtime.sendMessage(message).catch(error => ({error: error.message}));
+/* What went wrong, for the page: {error, told}. */
+const problem = ({message, told: parts}) => ({error: message, told: parts});
 let {settings, own, lists: state, counts, sharing, consent, protection} = await chrome.runtime.sendMessage({type: "state"});
 const {rulesets, leftOut} = await (await fetch(chrome.runtime.getURL("data/lists.json"))).json();
 
@@ -109,9 +112,9 @@ function saved(field, sent) {
 const TYPED = ["own", "off", "hidden", "titer"];
 
 function show() {
-  at("trouble").textContent = protection.ok ? "" : `The protection is incomplete: the browser did not take over everything (${protection.error}). What the switches show may not be at work.`;
+  at("trouble").textContent = protection.ok ? "" : t("incomplete", protection.error);
   at("problem").hidden = protection.ok;
-  at("version").textContent = `Version ${version}`;
+  at("version").textContent = t("version", version);
   boxes.forEach(box => {
     box.checked = settings.lists[box.dataset.list];
   });
@@ -125,21 +128,21 @@ function show() {
   write(at("titer"), settings.titer);
   at("share").checked = sharing;
   const on = listed().filter(({id}) => settings.lists[id]);
-  at("state").textContent = settings.paused ? "Paused. Nothing is blocked." : !protection.ok ? "The protection is incomplete." : on.length ? `${number(on.reduce((sum, {filters}) => sum + filters, 0))} filters are at work.` : "No list is switched on.";
+  at("state").textContent = settings.paused ? t("state_paused") : !protection.ok ? t("state_incomplete") : on.length ? t("state_filters", number(on.reduce((sum, {filters}) => sum + filters, 0))) : t("state_none");
 }
 
 function showCounts() {
   at("today").textContent = number(counts.today);
   at("total").textContent = number(counts.total);
-  at("since").textContent = `since ${new Date(`${counts.since}T00:00`).toLocaleDateString("en", {day: "numeric", month: "short", year: "numeric"})}`;
+  at("since").textContent = t("since", day(new Date(`${counts.since}T00:00`)));
 }
 
 function showLists() {
   const newest = new Map(listed().flatMap(({lists}) => lists.map(({title, date}) => [title, date])));
   at("sources").replaceChildren();
-  for (const {filters, lists: [{title, date}]} of rulesets)
-    row(at("sources"), title, number(filters), newest.get(title) || date);
-  at("left-out").textContent = `${number(leftOut)} filters are left out: the browser or this plugin cannot apply them.`;
+  for (const {id, filters, lists: [{title, date}]} of rulesets)
+    row(at("sources"), t(`list_${id.replaceAll("-", "_")}`) || title, number(filters), newest.get(title) || date);
+  at("left-out").textContent = t("left_out", number(leftOut));
 }
 
 function showUpdate() {
@@ -147,31 +150,28 @@ function showUpdate() {
   at("update").hidden = !state.asks;
   at("asks").hidden = !state.asks;
   at("update-state").textContent = [
-    `Lists of ${dates.at(-1)}.`, state.checked ? `Last looked for newer ones on ${new Date(state.checked).toLocaleString()}.` : "",
-    state.old ? "No newer ones have come for two weeks, though they are made every day." : "",
-    state.unused ? `${number(state.unused)} of the newest filters are for another kind of browser and are left out here.` : "",
-    state.failed ? `The last try, on ${new Date(state.tried).toLocaleString()}, failed: ${whyNot(state.failed)}` : ""
+    t("lists_of", dates.at(-1)), state.checked ? t("looked", moment(new Date(state.checked))) : "",
+    state.old ? t("lists_old") : "",
+    state.unused ? t("lists_unused", number(state.unused)) : "",
+    state.failed ? t("last_failed", moment(new Date(state.tried)), whyNot(state.failed)) : ""
   ].filter(Boolean).join(" ");
 }
 
-const REASONS = {
-  away: () => "adblock.titer.network cannot be reached right now.", incomplete: error => `The newer lists are not complete (${error}).`, refused: error => `The newer lists were refused (${error}).`,
-  base: () => "The newer lists are for another version of the plugin.", browser: error => `The browser did not take over the newer lists (${error}).`
-};
+const REASONS = ["away", "incomplete", "refused", "base", "browser"];
 
-const whyNot = ({kind, error}) => `${(REASONS[kind] || REASONS.away)(error)} ${protection.ok ? "The lists you have go on working." : ""}`;
+const whyNot = ({kind, error}) => `${t(`why_${REASONS.includes(kind) ? kind : "away"}`, error)} ${protection.ok ? t("lists_go_on") : ""}`;
 
 async function showRouter() {
   at("titer-state").textContent = "";
   at("refused").hidden = true;
   if (!settings.titer)
     return;
-  const {error, version: running, denied, accepted, refused} = await routerStatus(settings.titer);
+  const {error, told: parts, version: running, denied, accepted, refused} = await routerStatus(settings.titer);
   if (error) {
-    at("titer-state").textContent = `No status from titer: ${error}.`;
+    at("titer-state").textContent = t("router_none", say({error, told: parts}));
     return;
   }
-  at("titer-state").textContent = `titer ${running} refused ${number(denied)} of ${number(accepted)} connections since it started.`;
+  at("titer-state").textContent = t("router_state", running, number(denied), number(accepted));
   const [body] = at("refused").tBodies;
   body.replaceChildren();
   refused.slice(0, REFUSED_SHOWN).forEach(({host, denied: times}) => {
@@ -213,11 +213,11 @@ async function saveOwn(text, more = {}) {
     const result = await ask({type: "own", own: {text, ...made}, ...more});
     if (result?.error)
       return result;
-    at("own-state").textContent = refused.length ? `${number(refused.length)} of the lines cannot be applied:` : "";
+    at("own-state").textContent = refused.length ? t("own_refused", number(refused.length)) : "";
     at("own-refused").replaceChildren(...refused.slice(0, REFUSED_SHOWN).map(({line, reason}) => Object.assign(document.createElement("li"), {textContent: `${line} (${reason})`})));
     return result;
   } catch (error) {
-    return {error: error.message};
+    return problem(error);
   }
 }
 
@@ -253,11 +253,11 @@ const change = job => track(job.then(async result => {
 
 async function press(message, done) {
   const result = await change(ask(message));
-  notice(result?.error ? `This could not be changed: ${result.error}` : done);
+  notice(result?.error ? t("not_changed", say(result)) : done);
 }
 
-at("resume").addEventListener("click", () => press({type: "change", settings: {paused: false}}, "Blocking goes on. Reload open pages."));
-at("repair").addEventListener("click", () => press({type: "repair"}, "Everything is at work again. Reload open pages."));
+at("resume").addEventListener("click", () => press({type: "change", settings: {paused: false}}, t("goes_on")));
+at("repair").addEventListener("click", () => press({type: "repair"}, t("repaired")));
 
 at("save-file").addEventListener("click", async () => {
   const {toFile} = await import("./lib/backup.js");
@@ -268,7 +268,7 @@ at("save-file").addEventListener("click", async () => {
   try {
     text = toFile({settings, own});
   } catch (error) {
-    notice(error.message);
+    notice(say(problem(error)));
     return;
   }
   const link = document.createElement("a"), url = URL.createObjectURL(new Blob([text], {type: "application/json"}));
@@ -284,11 +284,11 @@ async function loadFile(file) {
   const {fromFile, MAX_SIZE} = await import("./lib/backup.js");
   try {
     if (file.size > MAX_SIZE)
-      throw new Error("This file is too large for a settings file.");
+      throw told("This file is too large for a settings file.", ["file_too_large"]);
     const read = fromFile(await file.text(), settings.lists);
     return await saveOwn(read.own, {type: "load", settings: read.settings});
   } catch (error) {
-    return {error: error.message};
+    return problem(error);
   }
 }
 
@@ -309,7 +309,7 @@ document.querySelector("main").addEventListener("change", async event => {
   await showCalls();
   if (result?.refused)
     return;
-  notice(result?.error || (endings.length ? `Left out, because many different sites end in it: ${endings.join(", ")}.` : "") || ([at("share"), at("webrtc")].includes(event.target) ? "Saved." : "Saved. Reload open pages to see the change."));
+  notice(result?.error && say(result) || (endings.length ? t("endings", endings.join(", ")) : "") || ([at("share"), at("webrtc")].includes(event.target) ? t("saved") : t("saved_reload")));
   if (!result?.error)
     beat();
   if (event.target === at("titer"))
@@ -319,7 +319,7 @@ document.querySelector("main").addEventListener("change", async event => {
 at("update").addEventListener("click", async () => {
   const before = state.release;
   at("update").disabled = true;
-  at("update-state").textContent = "Looking for newer lists…";
+  at("update-state").textContent = t("looking");
   const result = await ask({type: "update"}) || {};
   await refresh();
   at("update").disabled = false;
@@ -328,7 +328,7 @@ at("update").addEventListener("click", async () => {
   if (result.error)
     at("update-state").textContent = whyNot(result);
   else
-    at("update-state").prepend(state.release === before ? "There are no newer lists. " : "Updated. ");
+    at("update-state").prepend(`${state.release === before ? t("no_newer") : t("updated")} `);
   if (!result.error)
     beat();
 });
@@ -341,6 +341,19 @@ chrome.storage.onChanged.addListener(async changes => {
   showCounts();
   if (changes.settings || changes.own || changes.recovery || changes.share)
     show();
+});
+
+at("language").append(...Object.entries(LANGUAGES).map(([value, textContent]) => Object.assign(document.createElement("option"), {value, textContent})));
+at("language").value = settings.language;
+at("language").addEventListener("change", async () => {
+  const result = await ask({type: "language", language: at("language").value});
+  /* What was just changed is taken in before the page begins anew. */
+  while (underWay.size)
+    await Promise.allSettled(underWay);
+  if (result?.error)
+    notice(t("not_changed", say(result)));
+  else
+    location.reload();
 });
 
 showLists();

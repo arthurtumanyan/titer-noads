@@ -2,14 +2,12 @@
  * Copyright (c) 2026 Arthur Tumanyan
  */
 import {STEPS_OUT} from "./lib/danger.js";
+import {translate} from "./lib/language.js";
 import {hostOfUrl} from "./lib/names.js";
 
-const WHY = {
-  malware: "This site was reported for spreading malware, stealing passwords or selling nothing. It was not opened.",
-  adult: "You chose to close sites with pornography, and this one is on the list.",
-  gambling: "You chose to close gambling sites, and this one is on the list."
-};
+const WHY = ["malware", "adult", "gambling"];
 const at = id => document.getElementById(id);
+const {t, say} = await translate();
 const ref = location.search.slice(1);
 
 function failed(text) {
@@ -19,8 +17,8 @@ function failed(text) {
 
 const {url, list} = await chrome.runtime.sendMessage({type: "refused", ref}).catch(() => null) || {};
 
-at("site").textContent = url ? hostOfUrl(url) : "This page is too old";
-at("why").textContent = url ? Object.hasOwn(WHY, list) ? WHY[list] : "" : "It no longer knows which site it was about. To see that site again, enter its address.";
+at("site").textContent = url ? hostOfUrl(url) : t("too_old");
+at("why").textContent = url ? WHY.includes(list) ? t(`closed_${list}`) : "" : t("too_old_note");
 at("on").disabled = !url;
 
 at("back").addEventListener("click", async () => {
@@ -37,5 +35,5 @@ at("on").addEventListener("click", async () => {
   if (answer?.url)
     location.replace(answer.url);
   else
-    failed(`The site could not be opened: ${answer?.error || "the plugin gave no answer."}`);
+    failed(t("open_failed", answer?.error ? say(answer) : t("no_answer")));
 });

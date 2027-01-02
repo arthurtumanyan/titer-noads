@@ -1,0 +1,641 @@
+{
+  "blocked_title": {
+    "message": "Wat er wordt geblokkeerd"
+  },
+  "ads_trackers": {
+    "message": "Advertenties en trackers"
+  },
+  "in_the_way": {
+    "message": "Wat in de weg zit"
+  },
+  "learn_about_you": {
+    "message": "Wat sites over je te weten komen"
+  },
+  "ai_trackers": {
+    "message": "Extra bescherming tegen AI-trackers"
+  },
+  "ai_note": {
+    "message": "Wat AI-diensten en de bedrijven erachter verzamelen, naast wat ‘Trackers’ al blokkeert. In het begin staat alles uit. Elke schakelaar geldt voor alle sites, want winkels, banken en kranten werken met dezelfde bedrijven. Werkt een site niet meer? Zet het blokkeren daar uit of draai de laatste schakelaar terug."
+  },
+  "other_languages": {
+    "message": "Advertenties op sites in andere talen"
+  },
+  "languages_note": {
+    "message": "Engelse advertenties zitten al in de eerste lijst. Voor de talen van je browser staan de lijsten meteen aan."
+  },
+  "dangerous": {
+    "message": "Gevaarlijke sites"
+  },
+  "adults_only": {
+    "message": "Sites alleen voor volwassenen"
+  },
+  "switch_note": {
+    "message": "Met een schakelaar stop je het blokkeren van verzoeken op die lijst. Bij ‘Wat in de weg zit’ en bij de talen komt dan ook terug wat de lijst verborg. Andere advertentievakken blijven altijd verborgen en tabbladen die door advertenties worden geopend, gaan altijd dicht. Wil je op een site helemaal niets blokkeren, zet hem dan hieronder in de lijst."
+  },
+  "off_title": {
+    "message": "Sites waar niets wordt geblokkeerd"
+  },
+  "off_note": {
+    "message": "Eén site per regel, bijvoorbeeld example.com. Subdomeinen tellen mee. Voor de site die openstaat kan het ook met de schakelaar in het menu van de extensie."
+  },
+  "hidden_title": {
+    "message": "Wat je zelf hebt verborgen"
+  },
+  "hidden_note": {
+    "message": "‘Iets op deze pagina verbergen’ in het menu van de extensie zet hier een regel bij. Eén regel per onderdeel: de site, ## en een CSS-selector, bijvoorbeeld example.com##.newsletter. Haal je de regel weg, dan is het onderdeel weer te zien."
+  },
+  "own_title": {
+    "message": "Je eigen filters"
+  },
+  "own_note": {
+    "message": "Voor wie de filtertaal van adblockers kent. Eén filter per regel: ||ads.example.com^ blokkeert een server, @@||example.com/player.js^ staat een adres toe, example.com##.banner verbergt iets, ||fonts.example^$font,domain=example.com blokkeert lettertypen op één site. Maximaal 500 regels."
+  },
+  "file_title": {
+    "message": "Je instellingen meenemen"
+  },
+  "file_note": {
+    "message": "Een bestand met je schakelaars, sites en filters, voor een andere browser of voor later. De sites die je hier hebt ingevuld staan erin, dus geef het niet aan anderen. Als je een bestand laadt, vervangt dat je huidige instellingen."
+  },
+  "lists_title": {
+    "message": "De lijsten"
+  },
+  "lists_note": {
+    "message": "titer heeft eigen lijsten. De extensie kijkt een minuut nadat de browser is gestart en daarna twee keer per dag of er nieuwe zijn."
+  },
+  "router_title": {
+    "message": "Je titer-router"
+  },
+  "router_note": {
+    "message": "titer is een apart programma dat een heel netwerk filtert. Gebruik je het, vul dan het adres in uit de regel <1>admin</1> in titer.conf, bijvoorbeeld http://192.168.1.1:9100. Je ziet dan hier wat de router heeft geblokkeerd, en in het menu van de extensie of hij de geopende site heeft geblokkeerd. Zo weet je welke van de twee een pagina tegenhoudt. De router krijgt alleen deze vraag, verder niets."
+  },
+  "privacy_title": {
+    "message": "Privacy"
+  },
+  "privacy_note": {
+    "message": "Het filteren gebeurt in je browser. TiterNoAds stuurt je browsegeschiedenis en de inhoud van pagina’s niet naar servers van Titer. De geblokkeerde verzoeken worden op dit apparaat geteld. Advertenties die in een pagina zijn ingebouwd en die in YouTube-video’s worden zonder verzoek verwijderd en tellen dus niet mee. <1>Een minuut nadat de browser is gestart en daarna twee keer per dag vraagt de extensie aan adblock.titer.network of er nieuwe lijsten zijn. In dat verzoek staat alleen de naam van de lijsten die je al hebt. Zo blijven de filters werken, en het is geen statistiek.</1>"
+  },
+  "ads": {
+    "message": "Advertenties"
+  },
+  "ads_hint": {
+    "message": "Verzoeken aan advertentieservers die wereldwijd bekend zijn, ook die van sekssites."
+  },
+  "regional": {
+    "message": "Advertenties op Russische en Oekraïense sites"
+  },
+  "regional_hint": {
+    "message": "Advertentieservers en -adressen die niet in de lijst hierboven staan."
+  },
+  "privacy": {
+    "message": "Trackers"
+  },
+  "privacy_hint": {
+    "message": "Verzoeken die alleen bezoekers tellen of ze van site naar site volgen."
+  },
+  "detection": {
+    "message": "Controles op adblockers"
+  },
+  "detection_hint": {
+    "message": "Zorgt dat sites de adblocker niet opmerken. Zonder dit sluiten sommige hun pagina’s af en komen er advertenties en pop-ups terug."
+  },
+  "youtube": {
+    "message": "Advertenties op YouTube"
+  },
+  "youtube_hint": {
+    "message": "Haalt advertenties weg uit video’s, de startpagina, de zoekresultaten en Shorts."
+  },
+  "cookies": {
+    "message": "Cookiemeldingen verbergen"
+  },
+  "cookies_hint": {
+    "message": "Verbergt de melding en gaat nergens mee akkoord. Sommige blijven staan, zoals bij grote kranten die eerst toestemming of een abonnement willen. Een paar sites kun je pas scrollen of gebruiken als je de melding beantwoordt. Zet het blokkeren daar uit."
+  },
+  "ai": {
+    "message": "AI-samenvattingen verbergen"
+  },
+  "ai_hint": {
+    "message": "Samenvattingen, chatknoppen en assistenten die zoekmachines, winkels en nieuwssites tussen jou en de pagina zetten."
+  },
+  "newsletters": {
+    "message": "Nieuwsbriefvensters verbergen"
+  },
+  "newsletters_hint": {
+    "message": "Vensters die om je e-mailadres vragen en daarbij de pagina bedekken of een tekst onderbreken."
+  },
+  "notices": {
+    "message": "Meldingen over apps en notificaties verbergen"
+  },
+  "notices_hint": {
+    "message": "‘Open in de app’, ‘Meldingen toestaan’, enquêtes en andere vensters die over de pagina zweven."
+  },
+  "social": {
+    "message": "Knoppen van sociale media verbergen"
+  },
+  "social_hint": {
+    "message": "Knoppen om te delen en te volgen. Veel ervan vertellen hun netwerk welke pagina’s je opent."
+  },
+  "chats": {
+    "message": "Chats met de klantenservice blokkeren"
+  },
+  "chats_hint": {
+    "message": "Chatvensters in de hoek van een pagina. Laat dit uit als je zo met winkels praat."
+  },
+  "signal": {
+    "message": "Sites vragen je gegevens niet te verkopen of te delen"
+  },
+  "signal_hint": {
+    "message": "Stuurt het signaal ‘Global Privacy Control’ mee met verzoeken en laat het ook aan scripts zien. Sites waar het blokkeren uitstaat krijgen het niet, maar inhoud van andere sites die daarin is ingesloten kan het toch zien. In Californië en op een paar andere plekken moeten sites zich eraan houden. Elders mogen ze het negeren."
+  },
+  "noise": {
+    "message": "De vingerafdruk van je computer vervagen"
+  },
+  "noise_hint": {
+    "message": "Sites herkennen een computer aan hoe hij tekent en klinkt, ook zonder cookies. Dit verandert daar bij elke pagina kleine details van en verbergt de naam van de videokaart. Herkennen wordt moeilijker, niet onmogelijk. Sommige sites vragen misschien vaker of je wilt inloggen of wilt bewijzen dat je een mens bent, en reliëfkaarten en tekenprogramma’s kunnen iets afwijken. Zet het blokkeren daar uit."
+  },
+  "webrtc": {
+    "message": "Bescherming tegen IP-lekken via WebRTC"
+  },
+  "webrtc_hint": {
+    "message": "Maakt het sites lastiger om via WebRTC adressen in je lokale netwerk te achterhalen. De browser vraagt om één extra toestemming. Sommige videogesprekken maken misschien langzamer verbinding."
+  },
+  "ai_telemetry": {
+    "message": "Telemetrie van de AI-diensten zelf"
+  },
+  "ai_telemetry_hint": {
+    "message": "Gebruiksgegevens, crashrapporten en verborgen tussenstations die AI-chats en schrijf- en programmeerhulpen onder hun eigen adres draaien. De assistenten zelf zouden gewoon moeten blijven werken."
+  },
+  "ai_analytics": {
+    "message": "Analyse en advertenties in AI-diensten"
+  },
+  "ai_analytics_hint": {
+    "message": "Bezoekerstellers, advertenties, sessieopnames en foutrapporten van bedrijven waarmee AI-diensten werken. Er verdwijnen ook een paar deelknoppen."
+  },
+  "ai_fraud": {
+    "message": "Apparaatherkenning en risicoscores"
+  },
+  "ai_fraud_hint": {
+    "message": "Bedrijven die je apparaat herkennen en beoordelen hoe betrouwbaar je bent. Winkels kunnen extra bewijs vragen of een betaling weigeren, en op sommige sites kun je misschien niet inloggen."
+  },
+  "ai_aliases": {
+    "message": "Apparaatherkenning onder de naam van de site zelf"
+  },
+  "ai_aliases_hint": {
+    "message": "Hetzelfde, maar dan verbergt een bank, winkel, gok- of reissite zo’n bedrijf achter een eigen adres. Je bank kan extra bewijs vragen of je niet laten inloggen."
+  },
+  "ai_checks": {
+    "message": "CAPTCHA’s en identiteitscontroles"
+  },
+  "ai_checks_hint": {
+    "message": "‘Ik ben geen robot’-tests, blokkades tegen bots en controles van documenten en leeftijd. Zet je dit aan, dan gaat een site met zo’n controle misschien niet open, kun je niet inloggen of geen formulier versturen, en AI-chats geven misschien geen antwoord meer. De CAPTCHA van Google hoort er niet bij."
+  },
+  "ai_widgets": {
+    "message": "Chats, functietests en toestemmingsvensters"
+  },
+  "ai_widgets_hint": {
+    "message": "Chats met de klantenservice, ingesloten formulieren, schakelaars voor functies die nog worden uitgeprobeerd en de diensten achter cookiemeldingen. Dat deel van de pagina ontbreekt dan, en een paar pagina’s blijven erop wachten."
+  },
+  "dutch": {
+    "message": "Nederlands"
+  },
+  "french": {
+    "message": "Frans"
+  },
+  "german": {
+    "message": "Duits"
+  },
+  "italian": {
+    "message": "Italiaans"
+  },
+  "portuguese": {
+    "message": "Portugees"
+  },
+  "spanish": {
+    "message": "Spaans"
+  },
+  "malware": {
+    "message": "Malware, phishing en nepwinkels"
+  },
+  "malware_hint": {
+    "message": "Sites die malware verspreiden, wachtwoorden stelen of geld aannemen en niets leveren. Er komen elk uur nieuwe bij, dus blijf zelf opletten en houd je virusscanner aan."
+  },
+  "adult": {
+    "message": "Porno"
+  },
+  "adult_hint": {
+    "message": "Sluit sites met inhoud voor volwassenen. Dit is geen kinderslot: iedereen die deze pagina opent, kan het uitzetten."
+  },
+  "gambling": {
+    "message": "Gokken"
+  },
+  "gambling_hint": {
+    "message": "Sluit casino’s, goksites en loterijen."
+  },
+  "share": {
+    "message": "Gebruiksstatistieken naar titer sturen"
+  },
+  "share_hint": {
+    "message": "Vrijwillig, en uit totdat jij het aanzet. Eén keer per dag: de versie van de extensie en hoeveel verzoeken ze heeft geblokkeerd, opgeteld bij totalen per land, browser en systeem, zonder je adres. Na het verwijderen vraagt een pagina naar de reden. Nooit een site, een zoekopdracht of een naam. Zonder dit werkt het blokkeren precies hetzelfde."
+  },
+  "privacy_policy": {
+    "message": "Privacybeleid"
+  },
+  "report": {
+    "message": "Gemiste advertentie of kapotte pagina melden"
+  },
+  "rate": {
+    "message": "TiterNoAds beoordelen"
+  },
+  "off_label": {
+    "message": "Sites waar niets wordt geblokkeerd, één per regel"
+  },
+  "hidden_label": {
+    "message": "Wat je zelf hebt verborgen, één onderdeel per regel"
+  },
+  "own_label": {
+    "message": "Je eigen filters, één per regel"
+  },
+  "router_label": {
+    "message": "Adres van de statuspagina van titer"
+  },
+  "resume": {
+    "message": "Blokkeren hervatten"
+  },
+  "blocked_today": {
+    "message": "Vandaag geblokkeerd"
+  },
+  "blocked_total": {
+    "message": "In totaal"
+  },
+  "update": {
+    "message": "Lijsten bijwerken"
+  },
+  "try_again": {
+    "message": "Opnieuw proberen"
+  },
+  "save_file": {
+    "message": "Opslaan in een bestand"
+  },
+  "load_file": {
+    "message": "Laden uit een bestand"
+  },
+  "th_list": {
+    "message": "Lijst"
+  },
+  "th_filters": {
+    "message": "Filters"
+  },
+  "th_date": {
+    "message": "Datum"
+  },
+  "th_refused": {
+    "message": "Geblokkeerd door de router"
+  },
+  "th_connections": {
+    "message": "Verbindingen"
+  },
+  "title_settings": {
+    "message": "TiterNoAds: instellingen"
+  },
+  "block_here": {
+    "message": "Advertenties op deze site blokkeren"
+  },
+  "reload_page": {
+    "message": "Laad de pagina opnieuw om de wijziging te zien."
+  },
+  "hide_here": {
+    "message": "Iets op deze pagina verbergen"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "welcome_title": {
+    "message": "TiterNoAds staat aan"
+  },
+  "welcome_lead": {
+    "message": "Advertenties en trackers worden vanaf nu geblokkeerd. Je hoeft niets in te stellen."
+  },
+  "welcome_tabs": {
+    "message": "<1>Tabbladen die al openstonden</1> moet je één keer opnieuw laden."
+  },
+  "welcome_wrong": {
+    "message": "<1>Ziet een pagina er vreemd uit?</1> Open het menu in de werkbalk en zet het blokkeren uit voor die site."
+  },
+  "welcome_lists": {
+    "message": "<1>De lijsten</1>, je eigen filters en al het andere vind je bij de <2>instellingen</2>."
+  },
+  "welcome_note": {
+    "message": "Wat je op internet doet, blijft van jou: het filteren gebeurt in je browser en je browsegeschiedenis gaat niet naar servers van Titer. De gebruiksstatistieken staan uit totdat jij ze aanzet bij de instellingen."
+  },
+  "leave": {
+    "message": "Weggaan"
+  },
+  "open_anyway": {
+    "message": "Toch openen"
+  },
+  "opened_note": {
+    "message": "Open je hem toch, dan blijft de site toegankelijk totdat je de browser sluit. Advertenties en trackers blijven er geblokkeerd. De lijst zet je uit bij de instellingen."
+  },
+  "title_closed": {
+    "message": "TiterNoAds: deze site is afgesloten"
+  },
+  "app_name": {
+    "message": "TiterNoAds – adblocker"
+  },
+  "app_description": {
+    "message": "Gratis, open source, privacy voorop. Blokkeert advertenties, trackers en schadelijke sites. Geen betaalde uitzonderingen."
+  },
+  "switch_here": {
+    "message": "Blokkeren op deze site aan- of uitzetten"
+  },
+  "language": {
+    "message": "Taal"
+  },
+  "language_browser": {
+    "message": "Zelfde als de browser"
+  },
+  "version": {
+    "message": "Versie $1"
+  },
+  "incomplete": {
+    "message": "De bescherming is niet compleet: de browser heeft niet alles overgenomen ($1). Wat de schakelaars laten zien, klopt misschien niet."
+  },
+  "state_paused": {
+    "message": "Gepauzeerd. Er wordt niets geblokkeerd."
+  },
+  "state_incomplete": {
+    "message": "De bescherming is niet compleet."
+  },
+  "state_filters": {
+    "message": "$1 filters zijn actief."
+  },
+  "state_none": {
+    "message": "Er staat geen lijst aan."
+  },
+  "since": {
+    "message": "sinds $1"
+  },
+  "left_out": {
+    "message": "$1 filters doen niet mee: de browser of de extensie kan ze niet toepassen."
+  },
+  "lists_of": {
+    "message": "Lijsten van $1."
+  },
+  "looked": {
+    "message": "Laatst naar nieuwe gezocht op $1."
+  },
+  "lists_old": {
+    "message": "Er zijn al twee weken geen nieuwe gekomen, terwijl ze elke dag worden gemaakt."
+  },
+  "lists_unused": {
+    "message": "$1 van de nieuwste filters zijn voor een andere browser en worden hier niet gebruikt."
+  },
+  "last_failed": {
+    "message": "De laatste poging ($1) is niet gelukt. $2"
+  },
+  "why_away": {
+    "message": "adblock.titer.network is nu niet bereikbaar."
+  },
+  "why_incomplete": {
+    "message": "De nieuwe lijsten zijn niet compleet ($1)."
+  },
+  "why_refused": {
+    "message": "De nieuwe lijsten zijn geweigerd ($1)."
+  },
+  "why_base": {
+    "message": "De nieuwe lijsten zijn voor een andere versie van de extensie."
+  },
+  "why_browser": {
+    "message": "De browser heeft de nieuwe lijsten niet overgenomen ($1)."
+  },
+  "lists_go_on": {
+    "message": "Je huidige lijsten blijven gewoon werken."
+  },
+  "looking": {
+    "message": "Zoeken naar nieuwe lijsten…"
+  },
+  "no_newer": {
+    "message": "Er zijn geen nieuwere lijsten."
+  },
+  "updated": {
+    "message": "Bijgewerkt."
+  },
+  "router_none": {
+    "message": "Geen status van titer: $1."
+  },
+  "router_state": {
+    "message": "titer $1 heeft sinds de start $2 van de $3 verbindingen geblokkeerd."
+  },
+  "router_login": {
+    "message": "hij vraagt om in te loggen, en de extensie bewaart geen wachtwoorden"
+  },
+  "router_status": {
+    "message": "hij antwoordt met status $1"
+  },
+  "router_other": {
+    "message": "het antwoord komt niet van titer"
+  },
+  "router_silent": {
+    "message": "De titer-router antwoordt niet."
+  },
+  "router_page": {
+    "message": "Door de titer-router geblokkeerde verbindingen met $2: $1."
+  },
+  "router_page_none": {
+    "message": "De titer-router heeft geen verbindingen met $1 geblokkeerd."
+  },
+  "own_refused": {
+    "message": "Regels die niet kunnen worden toegepast: $1"
+  },
+  "own_room": {
+    "message": "Dit zijn $1 regels en $2 selectors. Er is plaats voor $3 en $4."
+  },
+  "not_changed": {
+    "message": "Dit kon niet worden gewijzigd: $1"
+  },
+  "goes_on": {
+    "message": "Er wordt weer geblokkeerd. Laad open pagina’s opnieuw."
+  },
+  "repaired": {
+    "message": "Alles werkt weer. Laad open pagina’s opnieuw."
+  },
+  "reload_open": {
+    "message": "Laad open pagina’s opnieuw."
+  },
+  "saved": {
+    "message": "Opgeslagen."
+  },
+  "saved_reload": {
+    "message": "Opgeslagen. Laad open pagina’s opnieuw om de wijziging te zien."
+  },
+  "endings": {
+    "message": "Niet toegevoegd, omdat veel verschillende sites hierop eindigen: $1."
+  },
+  "file_too_large": {
+    "message": "Dit bestand is te groot voor een instellingenbestand."
+  },
+  "settings_too_large": {
+    "message": "Je instellingen zijn te groot voor een bestand. Haal een paar verborgen onderdelen of filters weg."
+  },
+  "not_a_file": {
+    "message": "Dit is geen instellingenbestand van TiterNoAds."
+  },
+  "unreadable": {
+    "message": "Deze instellingen kunnen niet worden gelezen."
+  },
+  "no_room": {
+    "message": "De browser heeft geen ruimte voor deze lijst ($1). Zet er een uit die je niet nodig hebt."
+  },
+  "loaded_partly": {
+    "message": "De instellingen zijn geladen, maar niet alle lijsten zijn aangezet."
+  },
+  "many_sites": {
+    "message": "veel verschillende sites eindigen op dit adres, en die zouden allemaal worden omgezet"
+  },
+  "nothing_here": {
+    "message": "Op deze pagina valt niets te blokkeren."
+  },
+  "pause_all": {
+    "message": "Pauzeren op alle sites"
+  },
+  "no_access": {
+    "message": "De browser laat de extensie niet op alle sites werken. Advertenties worden daar geblokkeerd, maar lege plekken blijven staan en sites kunnen de adblocker opmerken."
+  },
+  "allow_all": {
+    "message": "Toestaan op alle sites"
+  },
+  "blocked_here": {
+    "message": "Geblokkeerd op deze pagina: $1"
+  },
+  "other_sites": {
+    "message": "andere sites"
+  },
+  "show_again": {
+    "message": "Verborgen onderdelen weer tonen ($1)"
+  },
+  "cannot_work": {
+    "message": "Op deze pagina staat de browser geen extensies toe."
+  },
+  "closed_malware": {
+    "message": "Deze site is gemeld omdat hij malware verspreidt, wachtwoorden steelt of kopers oplicht. Hij is niet geopend."
+  },
+  "closed_adult": {
+    "message": "Je hebt gekozen om pornosites te sluiten, en deze staat op de lijst."
+  },
+  "closed_gambling": {
+    "message": "Je hebt gekozen om goksites te sluiten, en deze staat op de lijst."
+  },
+  "too_old": {
+    "message": "Deze pagina is verlopen"
+  },
+  "too_old_note": {
+    "message": "Ze weet niet meer om welke site het ging. Typ het adres opnieuw om er toch naartoe te gaan."
+  },
+  "open_failed": {
+    "message": "De site kon niet worden geopend: $1"
+  },
+  "no_answer": {
+    "message": "de extensie gaf geen antwoord."
+  },
+  "ref_old": {
+    "message": "Deze pagina is verlopen en kan de site niet meer openen. Typ het adres opnieuw."
+  },
+  "pick_choose": {
+    "message": "Kies wat je op deze pagina wilt verbergen."
+  },
+  "pick_wider": {
+    "message": "Meer selecteren"
+  },
+  "pick_hide": {
+    "message": "Verbergen"
+  },
+  "pick_cancel": {
+    "message": "Annuleren"
+  },
+  "pick_sure": {
+    "message": "Dit deel op elke pagina van deze site verbergen?"
+  },
+  "pick_page": {
+    "message": "Dat is de hele pagina. Kies een deel ervan."
+  },
+  "pick_gone": {
+    "message": "De pagina heeft dit deel net vervangen. Kies het opnieuw."
+  },
+  "pick_cannot": {
+    "message": "Dit deel kan niet worden verborgen."
+  },
+  "list_ads": {
+    "message": "Advertenties"
+  },
+  "list_privacy": {
+    "message": "Trackers"
+  },
+  "list_regional": {
+    "message": "Advertenties op Russische en Oekraïense sites"
+  },
+  "list_detection": {
+    "message": "Controles op adblockers"
+  },
+  "list_cookies": {
+    "message": "Cookiemeldingen"
+  },
+  "list_ai": {
+    "message": "AI-samenvattingen"
+  },
+  "list_ai_telemetry": {
+    "message": "Telemetrie van de AI-diensten zelf"
+  },
+  "list_ai_analytics": {
+    "message": "Analyse en advertenties in AI-diensten"
+  },
+  "list_ai_fraud": {
+    "message": "Apparaatherkenning en risicoscores"
+  },
+  "list_ai_aliases": {
+    "message": "Apparaatherkenning onder de naam van de site zelf"
+  },
+  "list_ai_checks": {
+    "message": "CAPTCHA’s en identiteitscontroles"
+  },
+  "list_ai_widgets": {
+    "message": "Chats, functietests en toestemmingsvensters"
+  },
+  "list_newsletters": {
+    "message": "Nieuwsbriefvensters"
+  },
+  "list_chats": {
+    "message": "Chats met de klantenservice"
+  },
+  "list_social": {
+    "message": "Knoppen van sociale media"
+  },
+  "list_notices": {
+    "message": "Meldingen over apps en notificaties"
+  },
+  "list_german": {
+    "message": "Duitse sites"
+  },
+  "list_french": {
+    "message": "Franse sites"
+  },
+  "list_spanish": {
+    "message": "Spaanse sites"
+  },
+  "list_italian": {
+    "message": "Italiaanse sites"
+  },
+  "list_portuguese": {
+    "message": "Portugese sites"
+  },
+  "list_dutch": {
+    "message": "Nederlandse sites"
+  },
+  "list_malware": {
+    "message": "Gevaarlijke sites"
+  },
+  "list_adult": {
+    "message": "Porno"
+  },
+  "list_gambling": {
+    "message": "Gokken"
+  }
+}

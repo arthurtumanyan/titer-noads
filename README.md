@@ -14,12 +14,13 @@ https://noads.titer.network
 - Closes tabs that ads open
 - Closes malware, phishing and fake shop sites, with a page that says why
 - Lets a person point at anything on a page and hide it
-- If switched on: hides cookie notices, AI summaries, newsletter boxes, app and notification prompts and social buttons, blocks support chats, closes pornography and gambling sites, makes the browser harder to recognise, and tells sites not to sell or share data
+- If switched on: hides cookie notices, AI summaries, newsletter boxes, app and notification prompts and social buttons, blocks support chats, blocks what AI services and the companies behind them collect, closes pornography and gambling sites, makes the browser harder to recognise, and tells sites not to sell or share data
+- Speaks nine languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Russian and Ukrainian. It follows the browser, or the choice in the settings
 - Makes no paid exceptions: advertisers cannot pay to bypass the filtering rules
 
 ## Browsers
 
-Chrome 128 or later and Firefox 142 or later; both packages use Manifest V3. Measured with Chrome 158 and Firefox 162. Edge, Brave, Opera and Vivaldi are built on the same base as Chrome, and Firefox for Android takes the Firefox package: it is expected to work there.
+Chrome 137 or later and Firefox 142 or later; both packages use Manifest V3. Measured with Chrome 158 and Firefox 162. Edge, Brave, Opera and Vivaldi are built on the same base as Chrome, and Firefox for Android takes the Firefox package: it is expected to work there.
 
 ## Install
 

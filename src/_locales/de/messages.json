@@ -1,0 +1,641 @@
+{
+  "blocked_title": {
+    "message": "Was blockiert wird"
+  },
+  "ads_trackers": {
+    "message": "Werbung und Tracker"
+  },
+  "in_the_way": {
+    "message": "Was beim Lesen stört"
+  },
+  "learn_about_you": {
+    "message": "Was Websites über dich erfahren"
+  },
+  "ai_trackers": {
+    "message": "Zusätzlicher Schutz vor KI-Trackern"
+  },
+  "ai_note": {
+    "message": "Was KI-Dienste und die Firmen dahinter sammeln, über das hinaus, was „Tracker“ schon blockiert. Am Anfang ist alles aus. Jeder Schalter gilt auf allen Websites, denn auch Shops, Banken und Zeitungen nutzen dieselben Firmen. Wenn eine Website nicht mehr funktioniert, schalte die Blockierung dort aus oder nimm den letzten Schalter zurück."
+  },
+  "other_languages": {
+    "message": "Werbung auf anderssprachigen Websites"
+  },
+  "languages_note": {
+    "message": "Englische Werbung steckt schon in der ersten Liste. Für die Sprachen deines Browsers sind die Listen von Anfang an eingeschaltet."
+  },
+  "dangerous": {
+    "message": "Gefährliche Websites"
+  },
+  "adults_only": {
+    "message": "Websites nur für Erwachsene"
+  },
+  "switch_note": {
+    "message": "Ein Schalter beendet das Blockieren von Anfragen nach seiner Liste. Unter „Was beim Lesen stört“ und bei den Sprachen erscheint dann auch wieder, was die Liste ausgeblendet hat. Andere Werbeflächen bleiben immer ausgeblendet, und von Werbung geöffnete Tabs werden immer geschlossen. Soll auf einer Website gar nichts blockiert werden, trag sie unten ein."
+  },
+  "off_title": {
+    "message": "Websites ohne Blockierung"
+  },
+  "off_note": {
+    "message": "Eine Website pro Zeile, zum Beispiel example.com. Subdomains gehören dazu. Für die geöffnete Website geht das auch mit dem Schalter im Menü der Erweiterung."
+  },
+  "hidden_title": {
+    "message": "Was du selbst ausgeblendet hast"
+  },
+  "hidden_note": {
+    "message": "„Etwas auf dieser Seite ausblenden“ im Menü der Erweiterung fügt hier eine Zeile hinzu. Eine Zeile pro Element: die Website, ## und ein CSS-Selektor, zum Beispiel example.com##.newsletter. Löschst du die Zeile, ist das Element wieder zu sehen."
+  },
+  "own_title": {
+    "message": "Eigene Filter"
+  },
+  "own_note": {
+    "message": "Für alle, die die Filtersprache von Werbeblockern kennen. Ein Filter pro Zeile: ||ads.example.com^ blockiert einen Server, @@||example.com/player.js^ erlaubt eine Adresse, example.com##.banner blendet etwas aus, ||fonts.example^$font,domain=example.com blockiert Schriften auf einer Website. Höchstens 500 Regeln."
+  },
+  "file_title": {
+    "message": "Einstellungen mitnehmen"
+  },
+  "file_note": {
+    "message": "Eine Datei mit deinen Schaltern, Websites und Filtern, für einen anderen Browser oder für später. Darin stehen auch die Websites, die du hier eingetragen hast, also gib sie nicht weiter. Beim Laden einer Datei werden die jetzigen Einstellungen ersetzt."
+  },
+  "lists_title": {
+    "message": "Die Listen"
+  },
+  "lists_note": {
+    "message": "titer hat eigene Listen. Die Erweiterung sucht eine Minute nach dem Start des Browsers und danach zweimal am Tag nach neuen."
+  },
+  "router_title": {
+    "message": "Dein titer-Router"
+  },
+  "router_note": {
+    "message": "titer ist ein eigenes Programm, das ein ganzes Netzwerk filtert. Wenn du es nutzt, gib die Adresse aus der Zeile <1>admin</1> in titer.conf ein, zum Beispiel http://192.168.1.1:9100. Dann siehst du hier, was der Router blockiert hat, und im Menü der Erweiterung, ob er die geöffnete Website blockiert hat. So weißt du, welcher von beiden eine Seite aufhält. Der Router bekommt nur diese Anfrage, sonst nichts."
+  },
+  "privacy_title": {
+    "message": "Datenschutz"
+  },
+  "privacy_note": {
+    "message": "Gefiltert wird in deinem Browser. TiterNoAds schickt weder deinen Browserverlauf noch Seiteninhalte an Server von Titer. Die blockierten Anfragen werden auf diesem Gerät gezählt. Werbung, die fest in eine Seite eingebaut ist, und Werbung in YouTube-Videos wird ohne Anfrage entfernt und deshalb nicht mitgezählt. <1>Eine Minute nach dem Start des Browsers und danach zweimal am Tag fragt die Erweiterung bei adblock.titer.network nach neuen Listen. Die Anfrage enthält nur den Namen der vorhandenen Listen. Das hält die Filter aktuell und ist keine Statistik.</1>"
+  },
+  "ads": {
+    "message": "Werbung"
+  },
+  "ads_hint": {
+    "message": "Anfragen an weltweit bekannte Werbeserver, auch an die von Erotikseiten."
+  },
+  "regional": {
+    "message": "Werbung auf russischen und ukrainischen Websites"
+  },
+  "regional_hint": {
+    "message": "Werbeserver und Werbeadressen, die in der Liste darüber fehlen."
+  },
+  "privacy": {
+    "message": "Tracker"
+  },
+  "privacy_hint": {
+    "message": "Anfragen, die nur Besucher zählen oder sie von Website zu Website verfolgen."
+  },
+  "detection": {
+    "message": "Werbeblocker-Erkennung"
+  },
+  "detection_hint": {
+    "message": "Verhindert, dass Websites den Werbeblocker bemerken. Ohne das sperren manche ihre Seiten, und ein Teil der Werbung und Pop-ups kommt zurück."
+  },
+  "youtube": {
+    "message": "Werbung auf YouTube"
+  },
+  "youtube_hint": {
+    "message": "Entfernt Werbung aus Videos, von der Startseite, aus der Suche und aus Shorts."
+  },
+  "cookies": {
+    "message": "Cookie-Hinweise ausblenden"
+  },
+  "cookies_hint": {
+    "message": "Blendet den Hinweis aus und stimmt nichts zu. Manche bleiben, etwa bei großen Zeitungen, die erst eine Zustimmung oder ein Abo verlangen. Einige Websites lassen sich nicht scrollen oder benutzen, solange der Hinweis unbeantwortet ist. Schalte die Blockierung dort aus."
+  },
+  "ai": {
+    "message": "KI-Zusammenfassungen ausblenden"
+  },
+  "ai_hint": {
+    "message": "Zusammenfassungen, Chat-Schaltflächen und Assistenten, die Suchmaschinen, Shops und Nachrichtenseiten vor die eigentliche Seite setzen."
+  },
+  "newsletters": {
+    "message": "Newsletter-Fenster ausblenden"
+  },
+  "newsletters_hint": {
+    "message": "Fenster, die nach deiner E-Mail-Adresse fragen und dabei die Seite verdecken oder einen Text unterbrechen."
+  },
+  "notices": {
+    "message": "App- und Benachrichtigungs-Hinweise ausblenden"
+  },
+  "notices_hint": {
+    "message": "„In der App öffnen“, „Benachrichtigungen erlauben“, Umfragen und andere Fenster, die über der Seite schweben."
+  },
+  "social": {
+    "message": "Social-Media-Schaltflächen ausblenden"
+  },
+  "social_hint": {
+    "message": "Schaltflächen zum Teilen und Folgen. Viele verraten ihrem Netzwerk, welche Seiten du öffnest."
+  },
+  "chats": {
+    "message": "Support-Chats blockieren"
+  },
+  "chats_hint": {
+    "message": "Chatfenster in der Ecke einer Seite. Lass das aus, wenn du so mit Shops schreibst."
+  },
+  "signal": {
+    "message": "Websites sagen, dass sie deine Daten nicht verkaufen oder weitergeben sollen"
+  },
+  "signal_hint": {
+    "message": "Sendet das Signal „Global Privacy Control“ mit jeder Anfrage und zeigt es auch Skripten. Websites ohne Blockierung bekommen es nicht, eingebettete Inhalte anderer Websites können es dort aber trotzdem sehen. In Kalifornien und einigen anderen Regionen müssen Websites es beachten, anderswo dürfen sie es ignorieren."
+  },
+  "noise": {
+    "message": "Fingerabdruck deines Computers verwischen"
+  },
+  "noise_hint": {
+    "message": "Websites erkennen einen Computer daran, wie er zeichnet und klingt, ganz ohne Cookies. Diese Funktion verändert bei jedem Laden einer Seite winzige Details davon und verbirgt den Namen der Grafikkarte. Das macht das Wiedererkennen schwerer, aber nicht unmöglich. Einige Websites fragen dann vielleicht öfter nach der Anmeldung oder ob du ein Mensch bist, und Reliefkarten oder Zeichenprogramme können leicht abweichen. Schalte die Blockierung dort aus."
+  },
+  "webrtc": {
+    "message": "Schutz vor IP-Lecks durch WebRTC"
+  },
+  "webrtc_hint": {
+    "message": "Erschwert es Websites, über WebRTC Adressen in deinem lokalen Netzwerk herauszufinden. Der Browser fragt nach einer weiteren Berechtigung. Manche Videoanrufe verbinden sich dann langsamer."
+  },
+  "ai_telemetry": {
+    "message": "Telemetrie der KI-Dienste selbst"
+  },
+  "ai_telemetry_hint": {
+    "message": "Nutzungsdaten, Absturzberichte und versteckte Zwischenstationen, die KI-Chats sowie Schreib- und Programmierhilfen unter eigenen Adressen betreiben. Die Assistenten selbst sollten weiter funktionieren."
+  },
+  "ai_analytics": {
+    "message": "Analyse und Werbung in KI-Diensten"
+  },
+  "ai_analytics_hint": {
+    "message": "Besucherzähler, Werbung, Sitzungsaufzeichnung und Fehlerberichte der Firmen, mit denen KI-Dienste arbeiten. Auch ein paar Teilen-Schaltflächen verschwinden."
+  },
+  "ai_fraud": {
+    "message": "Geräte-Fingerabdrücke und Risikobewertung"
+  },
+  "ai_fraud_hint": {
+    "message": "Firmen, die dein Gerät wiedererkennen und bewerten, wie vertrauenswürdig du bist. Shops können zusätzliche Nachweise verlangen oder eine Zahlung ablehnen, manche Websites auch die Anmeldung."
+  },
+  "ai_aliases": {
+    "message": "Fingerabdrücke unter dem Namen der Website"
+  },
+  "ai_aliases_hint": {
+    "message": "Dasselbe, wenn eine Bank, ein Shop, ein Wettanbieter oder eine Reiseseite so eine Firma hinter einer eigenen Adresse versteckt. Deine Bank kann zusätzliche Nachweise verlangen oder die Anmeldung ablehnen."
+  },
+  "ai_checks": {
+    "message": "CAPTCHAs und Identitätsprüfungen"
+  },
+  "ai_checks_hint": {
+    "message": "„Ich bin kein Roboter“-Tests, Sperren gegen Bots sowie Ausweis- und Alterskontrollen. Ist das eingeschaltet, öffnet sich eine Website mit solcher Prüfung vielleicht nicht, lässt dich nicht anmelden oder nimmt kein Formular an, und KI-Chats antworten womöglich nicht mehr. Das CAPTCHA von Google gehört nicht dazu."
+  },
+  "ai_widgets": {
+    "message": "Chats, Funktionstests und Einwilligungsfenster"
+  },
+  "ai_widgets_hint": {
+    "message": "Support-Chats, eingebettete Formulare, Schalter für Funktionen, die gerade erprobt werden, und die Dienste hinter Cookie-Hinweisen. Dieser Teil der Seite fehlt dann, und einige Seiten warten darauf."
+  },
+  "dutch": {
+    "message": "Niederländisch"
+  },
+  "french": {
+    "message": "Französisch"
+  },
+  "german": {
+    "message": "Deutsch"
+  },
+  "italian": {
+    "message": "Italienisch"
+  },
+  "portuguese": {
+    "message": "Portugiesisch"
+  },
+  "spanish": {
+    "message": "Spanisch"
+  },
+  "malware": {
+    "message": "Schadsoftware, Phishing und Fake-Shops"
+  },
+  "malware_hint": {
+    "message": "Websites, die Schadsoftware verbreiten, Passwörter stehlen oder Geld nehmen und nichts liefern. Jede Stunde kommen neue dazu. Vorsicht und ein Virenschutz bleiben also nötig."
+  },
+  "adult": {
+    "message": "Pornografie"
+  },
+  "adult_hint": {
+    "message": "Sperrt Websites mit Inhalten für Erwachsene. Keine Kindersicherung: Wer diese Seite öffnet, kann das ausschalten."
+  },
+  "gambling": {
+    "message": "Glücksspiel"
+  },
+  "gambling_hint": {
+    "message": "Sperrt Casinos, Wettanbieter und Lotterien."
+  },
+  "share": {
+    "message": "Nutzungsstatistik an titer senden"
+  },
+  "share_hint": {
+    "message": "Freiwillig und aus, bis du es einschaltest. Einmal am Tag: die Version der Erweiterung und wie viele Anfragen sie blockiert hat. Das fließt in Summen nach Land, Browser und System ein, ohne deine Adresse. Nach dem Entfernen fragt eine Seite nach den Gründen. Niemals Websites, Suchanfragen oder Namen. Die Blockierung funktioniert auch ohne das genauso."
+  },
+  "privacy_policy": {
+    "message": "Datenschutzerklärung"
+  },
+  "report": {
+    "message": "Übersehene Werbung oder kaputte Seite melden"
+  },
+  "rate": {
+    "message": "TiterNoAds bewerten"
+  },
+  "off_label": {
+    "message": "Websites ohne Blockierung, eine pro Zeile"
+  },
+  "hidden_label": {
+    "message": "Was du selbst ausgeblendet hast, ein Element pro Zeile"
+  },
+  "own_label": {
+    "message": "Eigene Filter, einer pro Zeile"
+  },
+  "router_label": {
+    "message": "Adresse der Statusseite von titer"
+  },
+  "resume": {
+    "message": "Blockierung fortsetzen"
+  },
+  "blocked_today": {
+    "message": "Heute blockiert"
+  },
+  "blocked_total": {
+    "message": "Insgesamt"
+  },
+  "update": {
+    "message": "Listen aktualisieren"
+  },
+  "try_again": {
+    "message": "Noch einmal versuchen"
+  },
+  "save_file": {
+    "message": "In Datei speichern"
+  },
+  "load_file": {
+    "message": "Aus Datei laden"
+  },
+  "th_list": {
+    "message": "Liste"
+  },
+  "th_filters": {
+    "message": "Filter"
+  },
+  "th_date": {
+    "message": "Stand"
+  },
+  "th_refused": {
+    "message": "Vom Router blockiert"
+  },
+  "th_connections": {
+    "message": "Verbindungen"
+  },
+  "title_settings": {
+    "message": "TiterNoAds: Einstellungen"
+  },
+  "block_here": {
+    "message": "Werbung auf dieser Website blockieren"
+  },
+  "reload_page": {
+    "message": "Lade die Seite neu, um die Änderung zu sehen."
+  },
+  "hide_here": {
+    "message": "Etwas auf dieser Seite ausblenden"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "welcome_title": {
+    "message": "TiterNoAds ist an"
+  },
+  "welcome_lead": {
+    "message": "Werbung und Tracker werden ab jetzt blockiert. Du musst nichts einrichten."
+  },
+  "welcome_tabs": {
+    "message": "<1>Tabs, die schon offen waren,</1> musst du einmal neu laden."
+  },
+  "welcome_wrong": {
+    "message": "<1>Eine Seite sieht falsch aus?</1> Öffne das Menü in der Symbolleiste und schalte die Blockierung für diese Website aus."
+  },
+  "welcome_lists": {
+    "message": "<1>Die Listen</1>, eigene Filter und alles andere findest du in den <2>Einstellungen</2>."
+  },
+  "welcome_note": {
+    "message": "Was du im Netz machst, bleibt bei dir: Gefiltert wird im Browser, und dein Browserverlauf geht nicht an Server von Titer. Die Nutzungsstatistik ist aus, bis du sie in den Einstellungen einschaltest."
+  },
+  "leave": {
+    "message": "Verlassen"
+  },
+  "open_anyway": {
+    "message": "Trotzdem öffnen"
+  },
+  "opened_note": {
+    "message": "Öffnest du sie trotzdem, bleibt die Website zugänglich, bis du den Browser schließt. Werbung und Tracker bleiben dort blockiert. Die Liste kannst du in den Einstellungen ausschalten."
+  },
+  "title_closed": {
+    "message": "TiterNoAds: Website gesperrt"
+  },
+  "app_name": {
+    "message": "TiterNoAds – Werbeblocker"
+  },
+  "app_description": {
+    "message": "Kostenlos, quelloffen, Privatsphäre zuerst. Blockiert Werbung, Tracker und gefährliche Websites. Keine bezahlten Ausnahmen."
+  },
+  "switch_here": {
+    "message": "Blockierung auf dieser Website ein- oder ausschalten"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "language_browser": {
+    "message": "Wie im Browser"
+  },
+  "version": {
+    "message": "Version $1"
+  },
+  "incomplete": {
+    "message": "Der Schutz ist unvollständig: Der Browser hat nicht alles übernommen ($1). Was die Schalter zeigen, ist vielleicht nicht wirksam."
+  },
+  "state_paused": {
+    "message": "Pausiert. Nichts wird blockiert."
+  },
+  "state_incomplete": {
+    "message": "Der Schutz ist unvollständig."
+  },
+  "state_filters": {
+    "message": "$1 Filter sind aktiv."
+  },
+  "state_none": {
+    "message": "Keine Liste ist eingeschaltet."
+  },
+  "since": {
+    "message": "seit $1"
+  },
+  "left_out": {
+    "message": "$1 Filter bleiben außen vor: Der Browser oder die Erweiterung kann sie nicht anwenden."
+  },
+  "lists_of": {
+    "message": "Listen vom $1."
+  },
+  "looked": {
+    "message": "Zuletzt nach neuen gesucht: $1."
+  },
+  "lists_old": {
+    "message": "Seit zwei Wochen sind keine neuen gekommen, obwohl es täglich welche gibt."
+  },
+  "lists_unused": {
+    "message": "$1 der neuesten Filter sind für einen anderen Browser und werden hier nicht verwendet."
+  },
+  "last_failed": {
+    "message": "Der letzte Versuch ($1) hat nicht geklappt. $2"
+  },
+  "why_away": {
+    "message": "adblock.titer.network ist gerade nicht erreichbar."
+  },
+  "why_incomplete": {
+    "message": "Die neuen Listen sind nicht vollständig ($1)."
+  },
+  "why_refused": {
+    "message": "Die neuen Listen wurden abgelehnt ($1)."
+  },
+  "why_base": {
+    "message": "Die neuen Listen gehören zu einer anderen Version der Erweiterung."
+  },
+  "why_browser": {
+    "message": "Der Browser hat die neuen Listen nicht übernommen ($1)."
+  },
+  "lists_go_on": {
+    "message": "Deine bisherigen Listen arbeiten weiter."
+  },
+  "looking": {
+    "message": "Neue Listen werden gesucht…"
+  },
+  "no_newer": {
+    "message": "Es gibt keine neueren Listen."
+  },
+  "updated": {
+    "message": "Aktualisiert."
+  },
+  "router_none": {
+    "message": "Kein Status von titer: $1."
+  },
+  "router_state": {
+    "message": "titer $1 hat seit dem Start $2 von $3 Verbindungen blockiert."
+  },
+  "router_login": {
+    "message": "er verlangt eine Anmeldung, und die Erweiterung speichert keine Passwörter"
+  },
+  "router_status": {
+    "message": "er antwortet mit Status $1"
+  },
+  "router_other": {
+    "message": "die Antwort stammt nicht von titer"
+  },
+  "router_silent": {
+    "message": "Der titer-Router antwortet nicht."
+  },
+  "router_page": {
+    "message": "Vom titer-Router blockierte Verbindungen zu $2: $1."
+  },
+  "router_page_none": {
+    "message": "Der titer-Router hat keine Verbindung zu $1 blockiert."
+  },
+  "own_refused": {
+    "message": "Zeilen, die nicht angewendet werden können: $1"
+  },
+  "own_room": {
+    "message": "Das sind $1 Regeln und $2 Selektoren. Platz ist für $3 und $4."
+  },
+  "not_changed": {
+    "message": "Das ließ sich nicht ändern: $1"
+  },
+  "goes_on": {
+    "message": "Es wird wieder blockiert. Lade offene Seiten neu."
+  },
+  "repaired": {
+    "message": "Alles läuft wieder. Lade offene Seiten neu."
+  },
+  "reload_open": {
+    "message": "Lade offene Seiten neu."
+  },
+  "saved": {
+    "message": "Gespeichert."
+  },
+  "saved_reload": {
+    "message": "Gespeichert. Lade offene Seiten neu, um die Änderung zu sehen."
+  },
+  "endings": {
+    "message": "Nicht übernommen, weil viele verschiedene Websites so enden: $1."
+  },
+  "file_too_large": {
+    "message": "Diese Datei ist zu groß für eine Einstellungsdatei."
+  },
+  "settings_too_large": {
+    "message": "Deine Einstellungen sind zu groß für eine Datei. Entferne ein paar ausgeblendete Elemente oder Filter."
+  },
+  "not_a_file": {
+    "message": "Das ist keine Einstellungsdatei von TiterNoAds."
+  },
+  "unreadable": {
+    "message": "Diese Einstellungen lassen sich nicht lesen."
+  },
+  "no_room": {
+    "message": "Der Browser hat keinen Platz für diese Liste ($1). Schalte eine aus, die du nicht brauchst."
+  },
+  "loaded_partly": {
+    "message": "Die Einstellungen sind geladen, aber nicht alle Listen wurden eingeschaltet."
+  },
+  "many_sites": {
+    "message": "viele verschiedene Websites enden auf diese Adresse, und alle würden umgeschaltet"
+  },
+  "nothing_here": {
+    "message": "Auf dieser Seite gibt es nichts zu blockieren."
+  },
+  "pause_all": {
+    "message": "Auf allen Websites pausieren"
+  },
+  "no_access": {
+    "message": "Der Browser lässt die Erweiterung nicht auf allen Websites arbeiten. Werbung wird dort blockiert, aber leere Flächen bleiben sichtbar, und Websites können den Werbeblocker bemerken."
+  },
+  "allow_all": {
+    "message": "Auf allen Websites erlauben"
+  },
+  "blocked_here": {
+    "message": "Auf dieser Seite blockiert: $1"
+  },
+  "other_sites": {
+    "message": "andere Websites"
+  },
+  "show_again": {
+    "message": "Ausgeblendetes wieder zeigen ($1)"
+  },
+  "cannot_work": {
+    "message": "Auf dieser Seite lässt der Browser keine Erweiterungen zu."
+  },
+  "closed_malware": {
+    "message": "Diese Website wurde gemeldet, weil sie Schadsoftware verbreitet, Passwörter stiehlt oder Käufer betrügt. Sie wurde nicht geöffnet."
+  },
+  "closed_adult": {
+    "message": "Du wolltest pornografische Websites sperren, und diese steht auf der Liste."
+  },
+  "closed_gambling": {
+    "message": "Du wolltest Glücksspiel-Websites sperren, und diese steht auf der Liste."
+  },
+  "too_old": {
+    "message": "Diese Seite ist abgelaufen"
+  },
+  "too_old_note": {
+    "message": "Sie weiß nicht mehr, um welche Website es ging. Gib die Adresse noch einmal ein, um dorthin zu kommen."
+  },
+  "open_failed": {
+    "message": "Die Website ließ sich nicht öffnen: $1"
+  },
+  "no_answer": {
+    "message": "Die Erweiterung hat nicht geantwortet."
+  },
+  "ref_old": {
+    "message": "Diese Seite ist abgelaufen und kann die Website nicht mehr öffnen. Gib die Adresse noch einmal ein."
+  },
+  "pick_choose": {
+    "message": "Wähle aus, was auf dieser Seite verschwinden soll."
+  },
+  "pick_wider": {
+    "message": "Mehr auswählen"
+  },
+  "pick_hide": {
+    "message": "Ausblenden"
+  },
+  "pick_cancel": {
+    "message": "Abbrechen"
+  },
+  "pick_sure": {
+    "message": "Diesen Teil auf jeder Seite dieser Website ausblenden?"
+  },
+  "pick_page": {
+    "message": "Das ist die ganze Seite. Wähle einen Teil davon aus."
+  },
+  "pick_gone": {
+    "message": "Die Seite hat diesen Teil gerade ausgetauscht. Wähle ihn noch einmal aus."
+  },
+  "pick_cannot": {
+    "message": "Dieser Teil lässt sich nicht ausblenden."
+  },
+  "list_ads": {
+    "message": "Werbung"
+  },
+  "list_privacy": {
+    "message": "Tracker"
+  },
+  "list_regional": {
+    "message": "Werbung auf russischen und ukrainischen Websites"
+  },
+  "list_detection": {
+    "message": "Werbeblocker-Erkennung"
+  },
+  "list_cookies": {
+    "message": "Cookie-Hinweise"
+  },
+  "list_ai": {
+    "message": "KI-Zusammenfassungen"
+  },
+  "list_ai_telemetry": {
+    "message": "Telemetrie der KI-Dienste selbst"
+  },
+  "list_ai_analytics": {
+    "message": "Analyse und Werbung in KI-Diensten"
+  },
+  "list_ai_fraud": {
+    "message": "Geräte-Fingerabdrücke und Risikobewertung"
+  },
+  "list_ai_aliases": {
+    "message": "Fingerabdrücke unter dem Namen der Website"
+  },
+  "list_ai_checks": {
+    "message": "CAPTCHAs und Identitätsprüfungen"
+  },
+  "list_ai_widgets": {
+    "message": "Chats, Funktionstests und Einwilligungsfenster"
+  },
+  "list_newsletters": {
+    "message": "Newsletter-Fenster"
+  },
+  "list_chats": {
+    "message": "Support-Chats"
+  },
+  "list_social": {
+    "message": "Social-Media-Schaltflächen"
+  },
+  "list_notices": {
+    "message": "App- und Benachrichtigungs-Hinweise"
+  },
+  "list_german": {
+    "message": "Deutsche Websites"
+  },
+  "list_french": {
+    "message": "Französische Websites"
+  },
+  "list_spanish": {
+    "message": "Spanische Websites"
+  },
+  "list_italian": {
+    "message": "Italienische Websites"
+  },
+  "list_portuguese": {
+    "message": "Portugiesische Websites"
+  },
+  "list_dutch": {
+    "message": "Niederländische Websites"
+  },
+  "list_malware": {
+    "message": "Gefährliche Websites"
+  },
+  "list_adult": {
+    "message": "Pornografie"
+  },
+  "list_gambling": {
+    "message": "Glücksspiel"
+  }
+}

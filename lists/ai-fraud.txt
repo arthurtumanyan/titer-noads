@@ -1,0 +1,6 @@
+[Adblock]
+! Title: titer: Device fingerprints and risk scores (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||ai-fraud-requests.example^
+||ai-fraud-tracker.example^$third-party

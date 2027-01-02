@@ -12,6 +12,8 @@
   if (globalThis.titerPicker)
     return;
   globalThis.titerPicker = true;
+  /* In the person's language, put here by the background worker just before this script. */
+  const words = globalThis.titerWords;
 
   const holder = document.createElement("div"), root = holder.attachShadow({mode: "closed"});
   holder.id = "titer-picker";
@@ -41,8 +43,8 @@
   }
 
   const cover = make("div", "cover"), frame = make("div", "frame"), bar = make("div", "bar"), buttons = make("div", "buttons");
-  const say = make("p", "say", "Choose what to hide on this page.");
-  const wider = make("button", "wider", "Larger part"), hide = make("button", "hide", "Hide"), cancel = make("button", "cancel", "Cancel");
+  const say = make("p", "say", words.choose);
+  const wider = make("button", "wider", words.wider), hide = make("button", "hide", words.hide), cancel = make("button", "cancel", words.cancel);
   say.setAttribute("role", "status");
   frame.hidden = true;
   wider.disabled = hide.disabled = true;
@@ -91,7 +93,7 @@
       return;
     const found = document.elementsFromPoint(event.clientX, event.clientY).find(node => node !== holder);
     chosen = isPage(found) ? null : found;
-    say.textContent = chosen ? "Hide this part on every page of this site?" : "That is the page itself. Choose a part of it.";
+    say.textContent = chosen ? words.sure : words.page;
     show();
   }
 
@@ -120,13 +122,13 @@
   hide.addEventListener("click", act(async () => {
     if (!chosen.isConnected) {
       chosen = null;
-      say.textContent = "The page has just replaced this part. Choose it again.";
+      say.textContent = words.gone;
       return show();
     }
     const answer = await chrome.runtime.sendMessage({type: "hide", selector: selectorOf(chosen)}).catch(error => ({error}));
     if (!answer?.error)
       return close();
-    say.textContent = "This part cannot be hidden.";
+    say.textContent = words.cannot;
     return undefined;
   }));
   addEventListener("keydown", key, true);

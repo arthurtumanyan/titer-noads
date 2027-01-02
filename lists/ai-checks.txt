@@ -1,0 +1,6 @@
+[Adblock]
+! Title: titer: CAPTCHAs and identity checks (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||ai-checks-requests.example^
+||ai-checks-tracker.example^$third-party

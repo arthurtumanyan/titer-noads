@@ -1,0 +1,6 @@
+[Adblock]
+! Title: titer: AI services' own telemetry (examples)
+! Homepage: https://noads.titer.network/
+! Made up, to build and test the plugin with. The plugin from a browser store has the whole lists.
+||ai-telemetry-requests.example^
+||ai-telemetry-tracker.example^$third-party

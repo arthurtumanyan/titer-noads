@@ -7,12 +7,17 @@
  * `calls.fault(name, stage)` is asked "before" and "after" each call that changes something: it may throw, or never
  * answer, as for a worker that the browser stops there. restart() forgets the listeners of the worker that was stopped.
  */
+import {readFileSync} from "node:fs";
+
 const events = [];
 const event = () => {
   const listeners = [];
   events.push(listeners);
   return {addListener: listener => listeners.push(listener), fire: (...args) => listeners.map(listener => listener(...args))};
 };
+
+/* The texts are files of the plugin, so they are read from it. */
+const textsAt = url => /_locales\/\w+\/messages\.json$/.exec(String(url))?.[0];
 
 const sorted = list => [...new Set(list)].sort();
 const kept = ({excludeMatches = [], matches, ...script}) => ({
@@ -39,6 +44,7 @@ export function fakeBrowser(files) {
   };
   const picked = (from, names) => structuredClone(Object.fromEntries([names].flat().filter(name => name in from).map(name => [name, from[name]])));
   globalThis.chrome = {
+    i18n: {getUILanguage: () => files.ui || "en-US"},
     action: {setBadgeText: async ({text}) => { calls.badge = text; }},
     extension: {isAllowedIncognitoAccess: async () => Boolean(calls.windows)},
     windows: {getAll: async () => calls.windows || []},
@@ -120,6 +126,8 @@ export function fakeBrowser(files) {
     webRequest: {onErrorOccurred: event(), onBeforeRequest: event()}
   };
   globalThis.fetch = async url => {
+    if (textsAt(url))
+      return new Response(readFileSync(new URL(`../src/${textsAt(url)}`, import.meta.url)));
     const name = String(url).replace(/^chrome-extension:\/\/plugin\/(?:data\/)?|\.json$/g, "");
     return new Response(name in files ? JSON.stringify(files[name]) : null, {status: name in files ? 200 : 404});
   };

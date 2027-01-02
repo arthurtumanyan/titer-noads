@@ -1,17 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "TiterNoAds – Ad Blocker",
+  "name": "__MSG_app_name__",
   "short_name": "TiterNoAds",
-  "version": "0.5.6",
-  "description": "Free, open-source, privacy-first ad blocker. Blocks ads, trackers and malicious websites. No paid advertising exceptions.",
+  "version": "0.6.0",
+  "description": "__MSG_app_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "137",
   "permissions": ["alarms", "contextMenus", "declarativeNetRequest", "scripting", "storage", "unlimitedStorage", "webRequest"],
   "optional_permissions": ["privacy"],
   "host_permissions": ["<all_urls>"],
   "commands": {
     "_execute_action": {},
-    "switch-site": {"suggested_key": {"default": "Alt+Shift+O"}, "description": "Switch blocking on this site on or off"},
-    "hide": {"suggested_key": {"default": "Alt+Shift+H"}, "description": "Hide something on this page"}
+    "switch-site": {"suggested_key": {"default": "Alt+Shift+O"}, "description": "__MSG_switch_here__"},
+    "hide": {"suggested_key": {"default": "Alt+Shift+H"}, "description": "__MSG_hide_here__"}
   },
   "background": {"service_worker": "background.js", "type": "module"},
   "action": {

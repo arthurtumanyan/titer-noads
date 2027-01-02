@@ -44,10 +44,10 @@ const OWNER = new Map(Object.entries(COMPANIES).flatMap(([company, names]) => na
 const ownerOf = host => nameAndParents(host).map(name => OWNER.get(name)).find(Boolean);
 
 /* [host, count] pairs joined under their company; a name whose company is not known stands for itself. */
-export function byCompany(pairs) {
+export function byCompany(pairs, others = "other sites") {
   const sums = new Map();
   for (const [host, count] of pairs) {
-    const name = ownerOf(host) || host.replace(/^www\./, "") || "other sites";
+    const name = ownerOf(host) || host.replace(/^www\./, "") || others;
     sums.set(name, (sums.get(name) || 0) + count);
   }
   return [...sums].sort(([, a], [, b]) => b - a);

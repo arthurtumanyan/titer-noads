@@ -9,10 +9,11 @@ import {Cosmetic, sheet} from "./lib/cosmetic.js";
 import {beginPage, consentChanged, countBlocked, endPage, noteTab, readCounts, report} from "./lib/counts.js";
 import {isSelector} from "./lib/css.js";
 import {closedBy, forgetRefused, keepRefused, openAnyway, readRefused, STEPS_OUT} from "./lib/danger.js";
+import {speak, told} from "./lib/language.js";
 import {covers, hostOfUrl, nameAndParents, siteOf} from "./lib/names.js";
 import {browserConsent, planGoodbye, sharing, welcome} from "./lib/pages.js";
 import {checkOwn} from "./lib/safe.js";
-import {changed, MAX_HIDDEN, MAX_OWN, MAX_SELECTOR, MAX_SITES, readOwn, readSettings, writeSettings, writeShare} from "./lib/settings.js";
+import {changed, MAX_HIDDEN, MAX_OWN, MAX_SELECTOR, MAX_SITES, readOwn, readSettings, writeLanguage, writeSettings, writeShare} from "./lib/settings.js";
 import {tablesFor} from "./lib/stored.js";
 import {blockedOn, pageArrived, siteOfTab} from "./lib/tabs.js";
 import {checkForUpdate, listState, planUpdates, UPDATE_ALARM} from "./lib/update.js";
@@ -78,9 +79,11 @@ function update() {
   return updating;
 }
 
-function tellFull(full, first = "") {
-  if (full.length)
-    throw new Error(`${first}The browser has no room for this list (${full.join(", ")}). Switch off one that you do not need.`);
+function tellFull(full, loaded = false) {
+  if (full.length) {
+    const names = full.join(", ");
+    throw told(`${loaded ? "The settings were loaded, but not all lists were switched on. " : ""}The browser has no room for this list (${names}). Switch off one that you do not need.`, ...loaded ? [["loaded_partly"]] : [], ["no_room", names]);
+  }
 }
 
 function insert(css, sender) {
@@ -103,12 +106,30 @@ const switchSite = url => inTurn(async () => {
     return false;
   const others = settings.off.filter(name => !names.includes(name));
   if (others.length === settings.off.length && !siteOf(url))
-    throw new Error("many different sites end in this address, and all of them would be switched");
+    throw told("many different sites end in this address, and all of them would be switched", ["many_sites"]);
   await commit({settings: changed(settings, {off: others.length < settings.off.length ? others : [...others, siteOf(url)]})});
   return true;
 });
 
-const pick = tabId => chrome.scripting.executeScript({target: {tabId}, files: ["picker.js"]}).then(() => null);
+/* The tool for hiding something, and before it its words: a script in a page cannot read the plugin's files. */
+async function pick(tabId) {
+  const {t} = await speak(), words = Object.fromEntries(["choose", "wider", "hide", "cancel", "sure", "page", "gone", "cannot"].map(key => [key, t(`pick_${key}`)]));
+  await chrome.scripting.executeScript({target: {tabId}, func: given => { globalThis.titerWords = given; }, args: [words]});
+  await chrome.scripting.executeScript({target: {tabId}, files: ["picker.js"]});
+  return null;
+}
+
+/* The entry of the browser's own menu, made anew for each language, one after the other. Phones have none. */
+let menu = Promise.resolve();
+const planMenu = () => menu = menu.then(makeMenu).catch(() => null);
+
+async function makeMenu() {
+  if (!chrome.contextMenus)
+    return;
+  const title = (await speak()).t("hide_here");
+  await new Promise(done => chrome.contextMenus.removeAll(done));
+  chrome.contextMenus.create({id: "hide", title, contexts: ["page", "image", "link", "frame", "video"], documentUrlPatterns: ["http://*/*", "https://*/*"]});
+}
 
 const pageMessages = {
   async page({url, host}, sender) {
@@ -158,7 +179,7 @@ const ownMessages = {
   openAnyway: ({ref}, sender) => inTurn(async () => {
     const refused = await readRefused(ref, sender.tab?.id);
     if (!refused)
-      throw new Error("This page is too old to open the site. Enter its address again.");
+      throw told("This page is too old to open the site. Enter its address again.", ["ref_old"]);
     await openAnyway(refused.url);
     return {url: refused.url};
   }),
@@ -170,7 +191,7 @@ const ownMessages = {
   /* A settings file: its filters and switches are taken in together or not at all. */
   load: ({own, settings}) => inTurn(async () => {
     checkOwn(own, MAX_OWN);
-    tellFull(await commit({own, settings: changed(await readSettings(), settings)}, {own}), "The settings were loaded, but not all lists were switched on. ");
+    tellFull(await commit({own, settings: changed(await readSettings(), settings)}, {own}), true);
   }),
   /* What a page says of the settings is what the browser does, so a change that was cut off is put right first. */
   state: async () => {
@@ -181,6 +202,10 @@ const ownMessages = {
     };
   },
   repair: () => inTurn(settle),
+  language: async ({language}) => {
+    await inTurn(() => writeLanguage(language));
+    await planMenu();
+  },
   /* A no holds at once, whatever else is going on. */
   async share({share}) {
     const on = share === true, stopped = on || consentChanged();
@@ -206,7 +231,7 @@ chrome.runtime.onMessage.addListener((message, sender, answer) => {
   const handlers = own ? ownMessages : pageMessages;
   if (!Object.hasOwn(handlers, message?.type) || (!own && !sender.tab))
     return false;
-  handlers[message.type](message, sender).then(answer, error => answer({error: String(error?.message || error), ...error?.kind ? {kind: error.kind} : {}}));
+  handlers[message.type](message, sender).then(answer, error => answer({error: String(error?.message || error), ...error?.kind ? {kind: error.kind} : {}, ...error?.told ? {told: error.told} : {}}));
   return true;
 });
 
@@ -319,9 +344,7 @@ async function start(fresh = false) {
 
 chrome.runtime.onInstalled.addListener(({reason}) => {
   start(true);
-  chrome.contextMenus?.removeAll(() => chrome.contextMenus.create({
-    id: "hide", title: "Hide something on this page", contexts: ["page", "image", "link", "frame", "video"], documentUrlPatterns: ["http://*/*", "https://*/*"]
-  }));
+  planMenu();
   if (reason === "install")
     welcome();
 });
@@ -342,7 +365,11 @@ function permissionsChanged({permissions, origins, data_collection: consent} = {
 }
 chrome.permissions.onAdded.addListener(permissionsChanged);
 chrome.permissions.onRemoved.addListener(permissionsChanged);
-chrome.runtime.onStartup.addListener(() => start());
+chrome.runtime.onStartup.addListener(() => {
+  start();
+  /* The browser may speak another language now. */
+  planMenu();
+});
 chrome.alarms.onAlarm.addListener(alarm => {
   if (alarm.name !== UPDATE_ALARM)
     return;

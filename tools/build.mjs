@@ -97,7 +97,8 @@ function compile(lists, namesOnly) {
   const rulesets = {}, report = {}, hosts = {}, script = counterScript(), counters = new CounterTables(new Set(script.tools), YOUTUBE);
   const ids = [...new Set(lists.map(list => list.id))], alone = new Set(lists.filter(list => list.off).map(list => list.id));
   const parsed = withoutMistakes(ids.map(id => lists.filter(list => list.id === id).flatMap(linesOf).map(parseLine).filter(Boolean)));
-  const blocked = blockedHosts(parsed.flat()), endings = commonEndings(parsed.flat());
+  /* A list that starts switched off changes nothing in the others: what only it blocks is not blocked anyway. */
+  const blocked = blockedHosts(parsed.filter((_, at) => !alone.has(ids[at])).flat()), endings = commonEndings(parsed.flat());
   const converted = parsed.map(filters => filters.filter(filter => filter.kind === "network").map(filter => convertNetwork(filter, blocked, endings)));
   const standIns = converted.flat().flatMap(made => made.rules || []).filter(rule => rule.action.redirect?.extensionPath);
   const names = compileNames(namesOnly), dangerous = new Set(["malware-1", "malware-2"].flatMap(id => names.rulesets[id]?.[0].condition.requestDomains || []));

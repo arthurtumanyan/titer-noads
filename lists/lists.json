@@ -32,6 +32,42 @@
   "off": true
  },
  {
+  "id": "ai-telemetry",
+  "title": "AI services' own telemetry",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
+  "id": "ai-analytics",
+  "title": "Analytics and ads in AI services",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
+  "id": "ai-fraud",
+  "title": "Device fingerprints and risk scores",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
+  "id": "ai-aliases",
+  "title": "Fingerprints under a site's own name",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
+  "id": "ai-checks",
+  "title": "CAPTCHAs and identity checks",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
+  "id": "ai-widgets",
+  "title": "Chats, feature tests and consent tools",
+  "date": "2027-01-01",
+  "off": true
+ },
+ {
   "id": "newsletters",
   "title": "Newsletter boxes",
   "date": "2026-12-30",

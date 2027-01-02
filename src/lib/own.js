@@ -4,6 +4,7 @@
  * Only the settings page loads this, and only when the filters are changed; what comes of them is kept.
  */
 import {parseLine} from "./filters.js";
+import {told} from "./language.js";
 import {apart, convertNetwork, mergeRules} from "./network.js";
 import {isExpression, isSafeRule} from "./safe.js";
 import {MAX_OWN as MAX_RULES} from "./settings.js";
@@ -51,7 +52,7 @@ export async function convertOwn(text) {
   }
   const merged = apart(mergeRules(rules));
   if (merged.length > MAX_RULES || tables.selectors.length > MAX_HIDING)
-    throw new Error(`These are ${merged.length} rules and ${tables.selectors.length} selectors; there is room for ${MAX_RULES} and ${MAX_HIDING}.`);
+    throw told(`These are ${merged.length} rules and ${tables.selectors.length} selectors; there is room for ${MAX_RULES} and ${MAX_HIDING}.`, ["own_room", merged.length, tables.selectors.length, MAX_RULES, MAX_HIDING]);
   const {selectors, main} = JSON.parse(JSON.stringify({selectors: tables.selectors, main: tables.main}));
   /* A page looks for the ids and classes of the packaged lists only, so the few of these go to every page. */
   const {generic, ...rest} = main;

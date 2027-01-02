@@ -300,6 +300,7 @@ test("the menu and the keyboard switch a site over", async () => {
   await settled();
   assert.deepEqual([await off(), browser.calls.reloaded], [["b.example"], 7]);
   chrome.contextMenus.onClicked.fire({}, {id: 8});
+  await settled();
   assert.deepEqual(browser.calls.executed.target, {tabId: 8});
   await change({off: []});
 });

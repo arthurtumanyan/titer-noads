@@ -1,0 +1,641 @@
+{
+  "blocked_title": {
+    "message": "What is blocked"
+  },
+  "ads_trackers": {
+    "message": "Ads and trackers"
+  },
+  "in_the_way": {
+    "message": "What stands in the way"
+  },
+  "learn_about_you": {
+    "message": "What sites learn about you"
+  },
+  "ai_trackers": {
+    "message": "Extra protection from AI trackers"
+  },
+  "ai_note": {
+    "message": "What AI services and the companies behind them collect, beyond what “Trackers” blocks. Each starts switched off and holds on every site, since shops, banks and newspapers use the same companies. If a site stops working, switch blocking off there or take the last one back."
+  },
+  "other_languages": {
+    "message": "Ads on sites in other languages"
+  },
+  "languages_note": {
+    "message": "English is part of the first list. The languages your browser asks for start switched on."
+  },
+  "dangerous": {
+    "message": "Dangerous sites"
+  },
+  "adults_only": {
+    "message": "Sites for adults only"
+  },
+  "switch_note": {
+    "message": "A switch stops the blocking of requests by that list. The switches under “What stands in the way” and for languages also stop what the list hides; the other ad boxes in pages are hidden, and tabs opened by ads are closed, whatever the switches say. To stop everything on a site, name it below."
+  },
+  "off_title": {
+    "message": "Sites where nothing is blocked"
+  },
+  "off_note": {
+    "message": "One site per line, for example example.com. Its subdomains are included. The switch in the plugin's menu does the same for the open site."
+  },
+  "hidden_title": {
+    "message": "What you hid yourself"
+  },
+  "hidden_note": {
+    "message": "“Hide something on this page” in the plugin's menu adds a line here. One line per thing: the site, ## and a CSS selector, for example example.com##.newsletter. A line that is taken out shows the thing again."
+  },
+  "own_title": {
+    "message": "Your own filters"
+  },
+  "own_note": {
+    "message": "For those who know the filter language of ad blockers. One filter per line: ||ads.example.com^ blocks a server, @@||example.com/player.js^ allows an address, example.com##.banner hides something, ||fonts.example^$font,domain=example.com blocks fonts on one site. Up to 500 rules."
+  },
+  "file_title": {
+    "message": "Take your settings with you"
+  },
+  "file_note": {
+    "message": "A file with your switches, sites and filters, for another browser or for later. It holds the sites you named here, so keep it to yourself. Loading a file replaces the settings."
+  },
+  "lists_title": {
+    "message": "The lists"
+  },
+  "lists_note": {
+    "message": "titer has its own lists. The plugin looks for newer ones a minute after the browser starts and twice a day."
+  },
+  "router_title": {
+    "message": "Your titer router"
+  },
+  "router_note": {
+    "message": "titer is a separate program that filters a whole network. If you run it, enter the address of the line <1>admin</1> in titer.conf, for example http://192.168.1.1:9100. This page then shows what the router refused, and the plugin's menu says whether it refused the open site. So you see which of the two stops a page. Nothing is sent to it but the question."
+  },
+  "privacy_title": {
+    "message": "Privacy"
+  },
+  "privacy_note": {
+    "message": "Filtering takes place in your browser. TiterNoAds does not send your browsing history or the content of pages to Titer servers. The numbers of blocked requests are counted on this device. An ad that is built into a page, and those of YouTube's videos, are removed without a request, so they are not in the numbers. <1>A minute after the browser starts and twice a day the plugin asks adblock.titer.network for newer lists; the question holds nothing but the name of the lists it has. This keeps the filters working and is no statistics.</1>"
+  },
+  "ads": {
+    "message": "Ads"
+  },
+  "ads_hint": {
+    "message": "Requests to ad servers known worldwide, those of adult sites included."
+  },
+  "regional": {
+    "message": "Ads on Russian and Ukrainian sites"
+  },
+  "regional_hint": {
+    "message": "Ad servers and ad addresses that the list above does not know."
+  },
+  "privacy": {
+    "message": "Trackers"
+  },
+  "privacy_hint": {
+    "message": "Requests that only count visitors or follow them from site to site."
+  },
+  "detection": {
+    "message": "Tests for ad blockers"
+  },
+  "detection_hint": {
+    "message": "Keeps sites from noticing the ad blocker. Without it some lock their pages, and some ads and pop-ups come back."
+  },
+  "youtube": {
+    "message": "YouTube's ads"
+  },
+  "youtube_hint": {
+    "message": "Takes ads out of videos, the home page, search and Shorts."
+  },
+  "cookies": {
+    "message": "Hide cookie notices"
+  },
+  "cookies_hint": {
+    "message": "Hides the notice and agrees to nothing. Some stay, such as those of large newspapers that ask for a consent or a subscription first. A few sites cannot be scrolled or used until their notice is answered; switch blocking off there."
+  },
+  "ai": {
+    "message": "Hide AI summaries"
+  },
+  "ai_hint": {
+    "message": "Summaries, chat buttons and assistants that search engines, shops and news sites put between you and the page."
+  },
+  "newsletters": {
+    "message": "Hide newsletter boxes"
+  },
+  "newsletters_hint": {
+    "message": "Requests for your e-mail address that cover a page or interrupt a text."
+  },
+  "notices": {
+    "message": "Hide app and notification prompts"
+  },
+  "notices_hint": {
+    "message": "“Open in the app”, “Allow notifications”, surveys and other boxes that float over a page."
+  },
+  "social": {
+    "message": "Hide social buttons"
+  },
+  "social_hint": {
+    "message": "Share and follow buttons. Many of them tell their network which pages you open."
+  },
+  "chats": {
+    "message": "Block support chats"
+  },
+  "chats_hint": {
+    "message": "Chat windows in the corner of a page. Leave this off if you write to shops that way."
+  },
+  "signal": {
+    "message": "Tell sites not to sell or share your data"
+  },
+  "signal_hint": {
+    "message": "Sends the signal “Global Privacy Control” with requests and shows it to scripts. Sites where blocking is off do not get it, but what other sites show in frames there may still see it. In California and some other places sites have to respect it; elsewhere they may ignore it."
+  },
+  "noise": {
+    "message": "Blur your computer's fingerprint"
+  },
+  "noise_hint": {
+    "message": "Sites recognise a computer by how it draws and sounds, without any cookie. This changes tiny details of that on every page load and hides the name of the graphics card. It makes recognition harder, not impossible. A few sites may ask you to sign in or to prove that you are a person more often, and maps with relief and drawing tools can be slightly off; switch blocking off there."
+  },
+  "webrtc": {
+    "message": "WebRTC IP leak protection"
+  },
+  "webrtc_hint": {
+    "message": "Helps prevent websites from discovering local network addresses through WebRTC. The browser asks for one more permission. A few video calls may connect more slowly."
+  },
+  "ai_telemetry": {
+    "message": "AI services' own telemetry"
+  },
+  "ai_telemetry_hint": {
+    "message": "Usage events, crash reports and hidden relays that AI chats and writing and coding assistants run under their own names. The assistants themselves should go on working."
+  },
+  "ai_analytics": {
+    "message": "Analytics and ads in AI services"
+  },
+  "ai_analytics_hint": {
+    "message": "Visitor counters, advertising, session recording and error reports of the companies that AI services work with. A few share buttons go too."
+  },
+  "ai_fraud": {
+    "message": "Device fingerprints and risk scores"
+  },
+  "ai_fraud_hint": {
+    "message": "Companies that recognise your device and rate how trustworthy you are. Shops may ask for more proof or refuse a payment, and some sites a sign-in."
+  },
+  "ai_aliases": {
+    "message": "Fingerprints under a site's own name"
+  },
+  "ai_aliases_hint": {
+    "message": "The same, where a bank, shop, betting or travel site hides such a company behind an address of its own. Your bank may ask for more proof or refuse a sign-in."
+  },
+  "ai_checks": {
+    "message": "CAPTCHAs and identity checks"
+  },
+  "ai_checks_hint": {
+    "message": "Tests for robots, walls against them, and checks of documents and age. With this on, a site that uses one may not open, let you sign in or take a form, and AI chats may stop answering. Google's CAPTCHA is not among them."
+  },
+  "ai_widgets": {
+    "message": "Chats, feature tests and consent tools"
+  },
+  "ai_widgets_hint": {
+    "message": "Support chats, embedded forms, switches for features that are being tried out, and the tools behind cookie notices. That part of a page is missing, and a few pages wait for it."
+  },
+  "dutch": {
+    "message": "Dutch"
+  },
+  "french": {
+    "message": "French"
+  },
+  "german": {
+    "message": "German"
+  },
+  "italian": {
+    "message": "Italian"
+  },
+  "portuguese": {
+    "message": "Portuguese"
+  },
+  "spanish": {
+    "message": "Spanish"
+  },
+  "malware": {
+    "message": "Malware, phishing and fake shops"
+  },
+  "malware_hint": {
+    "message": "Sites reported for spreading malware, stealing passwords or selling nothing. New ones appear every hour, so this does not replace care or an antivirus."
+  },
+  "adult": {
+    "message": "Pornography"
+  },
+  "adult_hint": {
+    "message": "Closes sites with adult content. Not a lock for children: anyone who opens this page can switch it off."
+  },
+  "gambling": {
+    "message": "Gambling"
+  },
+  "gambling_hint": {
+    "message": "Closes casinos, betting and lotteries."
+  },
+  "share": {
+    "message": "Send usage statistics to titer"
+  },
+  "share_hint": {
+    "message": "Optional, and off unless you switch it on. Once a day: the version of the plugin and how many requests it blocked, added to sums by country, browser and system, without your address. After a removal a page asks for the reasons. Never a site, a search or a name. Blocking works the same without it."
+  },
+  "privacy_policy": {
+    "message": "Privacy policy"
+  },
+  "report": {
+    "message": "Report a missed ad or a broken page"
+  },
+  "rate": {
+    "message": "Rate TiterNoAds"
+  },
+  "off_label": {
+    "message": "Sites where nothing is blocked, one per line"
+  },
+  "hidden_label": {
+    "message": "What you hid yourself, one per line"
+  },
+  "own_label": {
+    "message": "Your own filters, one per line"
+  },
+  "router_label": {
+    "message": "Address of titer's status page"
+  },
+  "resume": {
+    "message": "Go on blocking"
+  },
+  "blocked_today": {
+    "message": "Blocked today"
+  },
+  "blocked_total": {
+    "message": "Blocked in all"
+  },
+  "update": {
+    "message": "Update the lists"
+  },
+  "try_again": {
+    "message": "Try again"
+  },
+  "save_file": {
+    "message": "Save to a file"
+  },
+  "load_file": {
+    "message": "Load from a file"
+  },
+  "th_list": {
+    "message": "List"
+  },
+  "th_filters": {
+    "message": "Filters"
+  },
+  "th_date": {
+    "message": "State of"
+  },
+  "th_refused": {
+    "message": "Refused by the router"
+  },
+  "th_connections": {
+    "message": "Connections"
+  },
+  "title_settings": {
+    "message": "TiterNoAds: settings"
+  },
+  "block_here": {
+    "message": "Block ads on this site"
+  },
+  "reload_page": {
+    "message": "Reload the page to see the change."
+  },
+  "hide_here": {
+    "message": "Hide something on this page"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "welcome_title": {
+    "message": "TiterNoAds is on"
+  },
+  "welcome_lead": {
+    "message": "Ads and trackers are blocked from now on, with nothing to set up."
+  },
+  "welcome_tabs": {
+    "message": "<1>Tabs that were open before</1> need a reload once."
+  },
+  "welcome_wrong": {
+    "message": "<1>A page looks wrong?</1> Open the menu in the toolbar and switch blocking off for that site."
+  },
+  "welcome_lists": {
+    "message": "<1>The lists</1>, filters of your own and everything else are in the <2>settings</2>."
+  },
+  "welcome_note": {
+    "message": "Your browsing stays yours: filtering takes place in your browser, and your browsing history is not sent to Titer servers. Usage statistics are off unless you switch them on in the settings."
+  },
+  "leave": {
+    "message": "Leave"
+  },
+  "open_anyway": {
+    "message": "Open it anyway"
+  },
+  "opened_note": {
+    "message": "Opened anyway, the site stays open until the browser is closed; its ads and trackers stay blocked. The list is switched off in the settings."
+  },
+  "title_closed": {
+    "message": "TiterNoAds: this site is closed"
+  },
+  "app_name": {
+    "message": "TiterNoAds – Ad Blocker"
+  },
+  "app_description": {
+    "message": "Free, open-source, privacy-first ad blocker. Blocks ads, trackers and malicious websites. No paid advertising exceptions."
+  },
+  "switch_here": {
+    "message": "Switch blocking on this site on or off"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "language_browser": {
+    "message": "Same as the browser"
+  },
+  "version": {
+    "message": "Version $1"
+  },
+  "incomplete": {
+    "message": "The protection is incomplete: the browser did not take over everything ($1). What the switches show may not be at work."
+  },
+  "state_paused": {
+    "message": "Paused. Nothing is blocked."
+  },
+  "state_incomplete": {
+    "message": "The protection is incomplete."
+  },
+  "state_filters": {
+    "message": "$1 filters are at work."
+  },
+  "state_none": {
+    "message": "No list is switched on."
+  },
+  "since": {
+    "message": "since $1"
+  },
+  "left_out": {
+    "message": "$1 filters are left out: the browser or this plugin cannot apply them."
+  },
+  "lists_of": {
+    "message": "Lists of $1."
+  },
+  "looked": {
+    "message": "Last looked for newer ones on $1."
+  },
+  "lists_old": {
+    "message": "No newer ones have come for two weeks, though they are made every day."
+  },
+  "lists_unused": {
+    "message": "$1 of the newest filters are for another kind of browser and are left out here."
+  },
+  "last_failed": {
+    "message": "The last try, on $1, failed: $2"
+  },
+  "why_away": {
+    "message": "adblock.titer.network cannot be reached right now."
+  },
+  "why_incomplete": {
+    "message": "The newer lists are not complete ($1)."
+  },
+  "why_refused": {
+    "message": "The newer lists were refused ($1)."
+  },
+  "why_base": {
+    "message": "The newer lists are for another version of the plugin."
+  },
+  "why_browser": {
+    "message": "The browser did not take over the newer lists ($1)."
+  },
+  "lists_go_on": {
+    "message": "The lists you have go on working."
+  },
+  "looking": {
+    "message": "Looking for newer lists…"
+  },
+  "no_newer": {
+    "message": "There are no newer lists."
+  },
+  "updated": {
+    "message": "Updated."
+  },
+  "router_none": {
+    "message": "No status from titer: $1."
+  },
+  "router_state": {
+    "message": "titer $1 refused $2 of $3 connections since it started."
+  },
+  "router_login": {
+    "message": "it asks for a login, which the plugin does not keep"
+  },
+  "router_status": {
+    "message": "it answers with status $1"
+  },
+  "router_other": {
+    "message": "its answer is not one of titer"
+  },
+  "router_silent": {
+    "message": "The titer router does not answer."
+  },
+  "router_page": {
+    "message": "The titer router refused $1 connections to $2."
+  },
+  "router_page_none": {
+    "message": "The titer router refused no connections to $1."
+  },
+  "own_refused": {
+    "message": "$1 of the lines cannot be applied:"
+  },
+  "own_room": {
+    "message": "These are $1 rules and $2 selectors; there is room for $3 and $4."
+  },
+  "not_changed": {
+    "message": "This could not be changed: $1"
+  },
+  "goes_on": {
+    "message": "Blocking goes on. Reload open pages."
+  },
+  "repaired": {
+    "message": "Everything is at work again. Reload open pages."
+  },
+  "reload_open": {
+    "message": "Reload open pages."
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "saved_reload": {
+    "message": "Saved. Reload open pages to see the change."
+  },
+  "endings": {
+    "message": "Left out, because many different sites end in it: $1."
+  },
+  "file_too_large": {
+    "message": "This file is too large for a settings file."
+  },
+  "settings_too_large": {
+    "message": "Your settings are too large for a settings file. Remove some hidden items or filters."
+  },
+  "not_a_file": {
+    "message": "This is not a settings file of TiterNoAds."
+  },
+  "unreadable": {
+    "message": "These settings cannot be read."
+  },
+  "no_room": {
+    "message": "The browser has no room for this list ($1). Switch off one that you do not need."
+  },
+  "loaded_partly": {
+    "message": "The settings were loaded, but not all lists were switched on."
+  },
+  "many_sites": {
+    "message": "many different sites end in this address, and all of them would be switched"
+  },
+  "nothing_here": {
+    "message": "There is nothing to block on this page."
+  },
+  "pause_all": {
+    "message": "Pause on all sites"
+  },
+  "no_access": {
+    "message": "The browser does not let the plugin work on all sites. Ads are blocked there, but their empty places are not hidden and tests for ad blockers are not answered."
+  },
+  "allow_all": {
+    "message": "Allow on all sites"
+  },
+  "blocked_here": {
+    "message": "Blocked on this page: $1"
+  },
+  "other_sites": {
+    "message": "other sites"
+  },
+  "show_again": {
+    "message": "Show again what you hid ($1)"
+  },
+  "cannot_work": {
+    "message": "The browser lets no plugin work on this page."
+  },
+  "closed_malware": {
+    "message": "This site was reported for spreading malware, stealing passwords or selling nothing. It was not opened."
+  },
+  "closed_adult": {
+    "message": "You chose to close sites with pornography, and this one is on the list."
+  },
+  "closed_gambling": {
+    "message": "You chose to close gambling sites, and this one is on the list."
+  },
+  "too_old": {
+    "message": "This page is too old"
+  },
+  "too_old_note": {
+    "message": "It no longer knows which site it was about. To see that site again, enter its address."
+  },
+  "open_failed": {
+    "message": "The site could not be opened: $1"
+  },
+  "no_answer": {
+    "message": "the plugin gave no answer."
+  },
+  "ref_old": {
+    "message": "This page is too old to open the site. Enter its address again."
+  },
+  "pick_choose": {
+    "message": "Choose what to hide on this page."
+  },
+  "pick_wider": {
+    "message": "Larger part"
+  },
+  "pick_hide": {
+    "message": "Hide"
+  },
+  "pick_cancel": {
+    "message": "Cancel"
+  },
+  "pick_sure": {
+    "message": "Hide this part on every page of this site?"
+  },
+  "pick_page": {
+    "message": "That is the page itself. Choose a part of it."
+  },
+  "pick_gone": {
+    "message": "The page has just replaced this part. Choose it again."
+  },
+  "pick_cannot": {
+    "message": "This part cannot be hidden."
+  },
+  "list_ads": {
+    "message": "Ads"
+  },
+  "list_privacy": {
+    "message": "Trackers"
+  },
+  "list_regional": {
+    "message": "Ads on Russian and Ukrainian sites"
+  },
+  "list_detection": {
+    "message": "Tests for ad blockers"
+  },
+  "list_cookies": {
+    "message": "Cookie notices"
+  },
+  "list_ai": {
+    "message": "AI summaries"
+  },
+  "list_ai_telemetry": {
+    "message": "AI services' own telemetry"
+  },
+  "list_ai_analytics": {
+    "message": "Analytics and ads in AI services"
+  },
+  "list_ai_fraud": {
+    "message": "Device fingerprints and risk scores"
+  },
+  "list_ai_aliases": {
+    "message": "Fingerprints under a site's own name"
+  },
+  "list_ai_checks": {
+    "message": "CAPTCHAs and identity checks"
+  },
+  "list_ai_widgets": {
+    "message": "Chats, feature tests and consent tools"
+  },
+  "list_newsletters": {
+    "message": "Newsletter boxes"
+  },
+  "list_chats": {
+    "message": "Support chats"
+  },
+  "list_social": {
+    "message": "Social buttons"
+  },
+  "list_notices": {
+    "message": "App and notification prompts"
+  },
+  "list_german": {
+    "message": "German sites"
+  },
+  "list_french": {
+    "message": "French sites"
+  },
+  "list_spanish": {
+    "message": "Spanish sites"
+  },
+  "list_italian": {
+    "message": "Italian sites"
+  },
+  "list_portuguese": {
+    "message": "Portuguese sites"
+  },
+  "list_dutch": {
+    "message": "Dutch sites"
+  },
+  "list_malware": {
+    "message": "Dangerous sites"
+  },
+  "list_adult": {
+    "message": "Pornography"
+  },
+  "list_gambling": {
+    "message": "Gambling"
+  }
+}

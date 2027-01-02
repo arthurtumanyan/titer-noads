@@ -3,6 +3,7 @@
  * What a person can set, and the rules and scripts that follow from it. src/lib/apply.js hands them to the browser.
  */
 import {isSelector} from "./css.js";
+import {LANGUAGES as TEXTS, told} from "./language.js";
 import {covers, isHostName, nameAndParents} from "./names.js";
 
 /* What a person can hide: so many selectors on so many sites. */
@@ -23,8 +24,9 @@ const YOUTUBE = ["youtube.com", "youtube-nocookie.com", "youtubekids.com"];
 /*
  * `hidden` holds the selectors of what a person hid, by the name of the site; `share` is true once a
  * person switched on that titer gets numbers, and null as long as there is no answer (src/lib/pages.js). While `paused`, nothing is blocked anywhere.
+ * `language` is that of the plugin's own texts, or "" for the browser's.
  */
-const DEFAULTS = {youtube: true, off: [], titer: "", hidden: {}, share: null, paused: false, signal: false, noise: false};
+const DEFAULTS = {youtube: true, off: [], titer: "", hidden: {}, share: null, paused: false, signal: false, noise: false, language: ""};
 
 /*
  * The lists for sites in one language start switched on where the browser asks for that language. The
@@ -66,7 +68,7 @@ const KINDS = {
  */
 export function changed(now, change) {
   if (!isObject(change) || Object.keys(KINDS).some(name => Object.hasOwn(change, name) && !KINDS[name](change[name])) || !Object.values(change.lists || {}).every(isSwitch))
-    throw new Error("These settings cannot be read.");
+    throw told("These settings cannot be read.", ["unreadable"]);
   const next = {...now, lists: {...now.lists}};
   for (const name of Object.keys(KINDS).filter(key => Object.hasOwn(change, key)))
     next[name] = change[name];
@@ -75,6 +77,13 @@ export function changed(now, change) {
       next.lists[list] = on;
   next.off = [...new Set(next.off.filter(isHostName))];
   return next;
+}
+
+/* Beside what is stored, so that which lists start switched on is still the version's to say. */
+export async function writeLanguage(language) {
+  if (language !== "" && !Object.hasOwn(TEXTS, language))
+    throw new Error("not a language of the plugin");
+  await writeSettings({...(await chrome.storage.local.get("settings")).settings, language});
 }
 
 /* For what no rule or script depends on; everything else goes through commit() of src/lib/apply.js. */
